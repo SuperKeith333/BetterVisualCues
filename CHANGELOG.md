@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.0.3]
+- Fixed part of Antidote model being see-through
+- Fixed Rope Cannon not using the correct animation
+- Changed Medicinal Root eat animation slightly
+- Added purple liquid effect to Antidote
+- Added support for Bandages
+- Added support for Chain Launcher
+- Added support for Mandrake
+
 ## [1.0.2]
 - Patched a vanilla bug where sound effects were continously played after an item was fully used but the use action (LMB) was still held (Pandora's Box)
 

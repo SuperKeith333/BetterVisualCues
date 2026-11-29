@@ -41,6 +41,9 @@ The following items currently have visual support:
 - Sports drink
 - Trail Mix
 - Winterberries
+- ChainLauncher
+- Mandrake
+- Bandages
 
 <details>
 <summary>Custom Animations</summary>
@@ -67,7 +70,7 @@ Lollipop.json is a good starting point for most animations, use that as the base
 | SetObjectRotation | Object(string), X(float), Y(float), Z(float) |
 | SetObjectActive | Object(string), Enabled(bool) |
 | SetOriginalMesh, SetOriginalSkinnedMesh | Object(string), Tag(string, optional) |
-| SetMesh, SetSkinnedMesh | Object(string),  Mesh(string) |
+| SetMesh, SetSkinnedMesh | Object(string),  Mesh(string), RootBone(string, not used in SetMesh) |
 | LoadMaterial | Item(string, name of item in Peak's files),  Material(string, exact name of material) |
 
 To load new meshes you must create an assetbundle in unity and package every model without their materials (Mesh->Materials->Material Creation Mode->None). Then a mod with BetterVisualCues as a dependency can call 

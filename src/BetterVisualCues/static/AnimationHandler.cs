@@ -649,6 +649,55 @@ public static class AnimationHandler
 
                 if (step.ClearMaterials != null)
                     item.transform.Find(animation.Objects[step.ClearMaterials.Object]).GetComponent<MeshRenderer>().sharedMaterials = [];
+
+                if (step.SetSkinnedMesh != null)
+                {
+                    GameObject? fbx = null;
+                    foreach (var (name, b) in MeshRegistry.bundle)
+                    {
+                        foreach (GameObject obj in b.LoadAllAssets<GameObject>())
+                        {
+                            if (obj.name == step.SetSkinnedMesh.Mesh)
+                                fbx = obj;
+                        }
+                    }
+                    if (fbx == null)
+                        continue;
+
+                    Dictionary<string, Transform> boneMap = new Dictionary<string, Transform>();
+                    Transform rootBone = item.transform.Find(animation.Objects[step.SetSkinnedMesh.RootBone!]);
+                    SkinnedMeshRenderer sourceRenderer = fbx.GetComponentInChildren<SkinnedMeshRenderer>();
+                    SkinnedMeshRenderer targetRenderer = item.transform.Find(animation.Objects[step.SetSkinnedMesh.Object]).GetComponent<SkinnedMeshRenderer>();
+
+                    foreach (Transform bone in rootBone.GetComponentsInChildren<Transform>(true))
+                    {
+                        boneMap[bone.name] = bone;
+                    }
+
+                    // 2. Build a new bone array matching the source mesh's exact bone order
+                    Transform[] newBones = new Transform[sourceRenderer.bones.Length];
+                    for (int i = 0; i < sourceRenderer.bones.Length; i++)
+                    {
+                        string boneName = sourceRenderer.bones[i].name;
+                        if (boneMap.TryGetValue(boneName, out Transform matchedBone))
+                        {
+                            newBones[i] = matchedBone;
+                        }
+                        else
+                        {
+                            Debug.LogWarning($"Bone '{boneName}' not found on target skeleton.");
+                        }
+                    }
+
+                    // 3. Apply the new mesh, materials, and remapped bones
+                    targetRenderer.sharedMesh = sourceRenderer.sharedMesh;
+                    targetRenderer.bones = newBones;
+                    
+                    if (sourceRenderer.rootBone != null && boneMap.TryGetValue(sourceRenderer.rootBone.name, out Transform newRoot))
+                    {
+                        targetRenderer.rootBone = newRoot;
+                    }
+                }
             }
         }
 
