@@ -47,7 +47,7 @@ public static class MeshRegistry
         }
     }
 
-    static string FindBundle(string fileName)
+    static string? FindBundle(string fileName)
     {
         // 1) Where BepInEx loads plugins from (survives reload tools)
         foreach (var dir in Directory.GetDirectories(Paths.PluginPath, "*", SearchOption.AllDirectories))
@@ -64,14 +64,14 @@ public static class MeshRegistry
         return File.Exists(local) ? local : null;
     }
 
-    public static Mesh Get(string name)
+    public static Mesh? Get(string name)
     {
         if (meshes.TryGetValue(name, out var m) && m != null) return m;
         Plugin.Log.LogWarning("Mesh not found: " + name);
         return null;
     }
 
-    public static Mesh GetOriginal(string key)
+    public static Mesh? GetOriginal(string key)
     {
         if (originals.TryGetValue(key, out var m) && m != null) return m;
         Plugin.Log.LogWarning("Original Mesh not found: " + key);

@@ -13,7 +13,7 @@ public static class jsonLoader
     public static List<Animation> LoadAllAnimationFiles()
     {
         var animations = new List<Animation>();
-        string targetFolder = Path.Combine(Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location), "assets/animations");
+        string targetFolder = Path.Combine(Path.GetDirectoryName(Plugin.ModLocation), "assets/animations");
 
         if (!Directory.Exists(targetFolder))
         {
@@ -31,7 +31,7 @@ public static class jsonLoader
             {
                 string jsonContent = File.ReadAllText(filePath);
                 
-                Animation data = JsonConvert.DeserializeObject<Animation>(jsonContent);
+                Animation? data = JsonConvert.DeserializeObject<Animation>(jsonContent);
                 if (data != null)
                 {
                     animations.Add(data);

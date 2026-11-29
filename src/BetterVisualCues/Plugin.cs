@@ -29,16 +29,18 @@ namespace BetterVisualCues;
 public partial class Plugin : BaseUnityPlugin
 {
     internal static ManualLogSource Log { get; private set; } = null!;
+    public static string ModLocation = "";
     private readonly Harmony _harmony = new (Id);
     private Dictionary<Item, float> ItemAnimationsToPlay = [];
     private Dictionary<Item, float> SecondaryItemAnimationsToPlay = [];
-    private ConfigEntry<KeyCode> reloadKey;
+    private ConfigEntry<KeyCode>? reloadKey;
 
     private void Awake()
     {
         // BepInEx gives us a logger which we can use to log information.
         // See https://lethal.wiki/dev/fundamentals/logging
         Log = Logger;
+        ModLocation = Info.Location;
 
         reloadKey = Config.Bind(
             "General",
@@ -92,7 +94,7 @@ public partial class Plugin : BaseUnityPlugin
             }
         }
 
-        if (Input.GetKeyDown(reloadKey.Value))
+        if (Input.GetKeyDown(reloadKey!.Value))
         {
             MeshRegistry.Unload();
             AnimationHandler.Unload();
@@ -111,8 +113,6 @@ public partial class Plugin : BaseUnityPlugin
     {
         var player = PlayerHandler.GetPlayerCharacter(PhotonNetwork.PlayerList.FirstOrDefault(p => p.NickName == sender));
         AnimationData? animData = JsonConvert.DeserializeObject<AnimationData>(json);
-
-        
 
         switch (eventType)
         {
@@ -156,7 +156,6 @@ public partial class Plugin : BaseUnityPlugin
                 break;
         }
     }
-    
 
     void OnDestroy()
     {
