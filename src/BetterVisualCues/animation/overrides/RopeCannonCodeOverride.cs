@@ -4,7 +4,7 @@ public class RopeCannonCodeOverride : BaseCodeOverride
 {
     public override void BeingUsed(string ItemName, Item item, float progress)
     {
-        Vector3 offset = new Vector3(Random.Range(-progress, progress) / 16, Random.Range(-progress, progress) / 16, Random.Range(-progress, progress) / 16);
+        Vector3 offset = new Vector3(Random.Range(-progress, progress) / 32, Random.Range(-progress, progress) / 32, Random.Range(-progress, progress) / 32);
         item.transform.Find("RopeCannon").localPosition += offset;
         item.transform.Find("HideOnFire").localPosition += offset;
     }

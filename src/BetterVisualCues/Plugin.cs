@@ -58,6 +58,7 @@ public partial class Plugin : BaseUnityPlugin
         AnimationHandler.registerCodeOverride("Anti-Zooka", new AntiZookaCodeOverride());
         AnimationHandler.registerCodeOverride("Cure-All", new CureAllCodeOverride());
         AnimationHandler.registerCodeOverride("RopeCannon", new RopeCannonCodeOverride());
+        AnimationHandler.registerCodeOverride("ChainLauncher", new ChainLauncherCodeOverride());
 
         SteamComms.Init(OnEvent);
 

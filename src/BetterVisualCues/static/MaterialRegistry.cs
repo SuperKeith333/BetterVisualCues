@@ -7,6 +7,9 @@ public static class MaterialRegistry
 
     public static void loadMaterialFromItem(string itemName, string materialName)
     {
+        if (materials.ContainsKey(materialName))
+            return;
+
         var prefab = Resources.Load<GameObject>("0_Items/" + itemName);
         if (prefab == null) { Debug.LogWarning("[Telltale] prefab not found: " + itemName); return; }
 

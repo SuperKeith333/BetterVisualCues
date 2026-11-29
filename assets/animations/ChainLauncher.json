@@ -1,0 +1,9 @@
+{
+    "ItemName": "ChainShooter",
+    "Objects": {
+        "MainMesh": "RopeCannon (1)",
+        "Head": "HideOnFire (1)"
+    },
+    "ThirdPersonUseAnim": "A_Scout_Use_Item",
+    "CodeOverride": "ChainLauncher"
+}

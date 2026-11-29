@@ -5,6 +5,17 @@
     },
     "OriginalMesh": "MainMesh",
     "ThirdPersonUseAnim": "A_Scout_Use_Item_Drink",
+    "LoadMaterials": [
+        {
+            "LoadMaterial": {"Item": "Antidote", "Material": "GlassBrown"}
+        },
+        {
+            "LoadMaterial": {"Item": "Antidote", "Material": "M_Antidote"}
+        },
+        {
+            "LoadMaterial": {"Item": "Kingberry Purple", "Material": "M_KingberryPurple"}
+        }
+    ],
     "Created": [
         {
             "SetOriginalMesh": {"Object": "MainMesh"}
@@ -14,6 +25,10 @@
         {
             "Time": 0.05,
             "SetMesh": { "Object": "MainMesh", "Mesh": "Antidote_Drink_2"}
+        },
+        {
+            "Time": 0.05,
+            "SetMaterialSlot": { "Object": "MainMesh", "Slot": 2, "Material": "M_KingberryPurple"}
         },
         {
             "Time": 0.15,
@@ -32,6 +47,10 @@
         {
             "Time": 0.05,
             "SetMesh": { "Object": "MainMesh", "Mesh": "Antidote_Drink_2"}
+        },
+        {
+            "Time": 0.05,
+            "SetMaterialSlot": { "Object": "MainMesh", "Slot": 2, "Material": "M_KingberryPurple"}
         },
         {
             "Time": 0.15,

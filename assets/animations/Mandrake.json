@@ -1,0 +1,68 @@
+{
+    "ItemName": "Mandrake",
+    "Objects": {
+        "MainMesh": "Mandrake/Cube",
+        "RootBone": "Mandrake/Armature",
+        "Container": "Mandrake"
+    },
+    "OriginalMesh": "MainMesh",
+    "ThirdPersonUseAnim": "A_Scout_Use_Item",
+    "UseAnimation": [
+        {
+            "Time": 0,
+            "SetObjectPosition": {"Object": "Container", "X": 0, "Y": 0, "Z": 0.3}
+        },
+        {
+            "Time": 0,
+            "SetObjectRotation": {"Object": "Container", "X": 75, "Y": 180, "Z": 180}
+        },
+        {
+            "Time": 0.25,
+            "SetSkinnedMesh": { "Object": "MainMesh", "Mesh": "Mandrake Eat 2", "RootBone": "RootBone"}
+        },
+        {
+            "Time": 0.75,
+            "SetSkinnedMesh": { "Object": "MainMesh", "Mesh": "Mandrake Eat 3", "RootBone": "RootBone"}
+        }
+    ],
+    "CancelUseAnimation": [
+        {
+             "SetSkinnedMesh": { "Object": "MainMesh", "Mesh": "Mandrake", "RootBone": "RootBone"}
+        },
+        {
+            "SetObjectPosition": {"Object": "Container", "X": 0.007, "Y": 0.353, "Z": 0.018}
+        },
+        {
+            "SetObjectRotation": {"Object": "Container", "X": 0, "Y": 0, "Z": 0}
+        }
+    ],
+    "SecondaryUseAnimation": [
+        {
+            "Time": 0,
+            "SetObjectPosition": {"Object": "Container", "X": 0, "Y": 0, "Z": 0}
+        },
+        {
+            "Time": 0,
+            "SetObjectRotation": {"Object": "Container", "X": 60, "Y": 0, "Z": 180}
+        },
+        {
+            "Time": 0.25,
+            "SetSkinnedMesh": { "Object": "MainMesh", "Mesh": "Mandrake Eat 2", "RootBone": "RootBone"}
+        },
+        {
+            "Time": 0.75,
+            "SetSkinnedMesh": { "Object": "MainMesh", "Mesh": "Mandrake Eat 3", "RootBone": "RootBone"}
+        }
+    ],
+    "CancelSecondaryUseAnimation": [
+        {
+             "SetSkinnedMesh": { "Object": "MainMesh", "Mesh": "Mandrake", "RootBone": "RootBone"}
+        },
+        {
+            "SetObjectPosition": {"Object": "Container", "X": 0.007, "Y": 0.353, "Z": 0.018}
+        },
+        {
+            "SetObjectRotation": {"Object": "Container", "X": 0, "Y": 0, "Z": 0}
+        }
+    ]
+}

@@ -18,11 +18,25 @@
         {
             "Time": 0.75,
             "SetMesh": { "Object": "MainMesh", "Mesh": "MedicinalRoot_Eat_3"}
+        },
+        {
+            "Time": 0,
+            "SetObjectRotation": {"Object": "MainMesh", "X": 0, "Y": 0, "Z": 180}
+        },
+        {
+            "Time": 0,
+            "SetObjectPosition": {"Object": "MainMesh", "X": 0, "Y": 0.088, "Z": 0.3}
         }
     ],
     "CancelUseAnimation": [
         {
             "SetOriginalMesh": {"Object": "MainMesh"}
+        },
+        {
+            "SetObjectRotation": {"Object": "MainMesh", "X": 270, "Y": 251.735, "Z": 0}
+        },
+        {
+            "SetObjectPosition": {"Object": "MainMesh", "X": 0, "Y": 0.088, "Z": -0.03}
         }
     ],
     "SecondaryUseAnimation": [

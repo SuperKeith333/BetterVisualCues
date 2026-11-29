@@ -10,7 +10,7 @@ public static class MeshRegistry
     static readonly Dictionary<string, Mesh> meshes = new Dictionary<string, Mesh>();
     static readonly Dictionary<string, Mesh> originals = new Dictionary<string, Mesh>();
     public static readonly Dictionary<string, Material> materials = new Dictionary<string, Material>();
-    static Dictionary<string, AssetBundle> bundle = new Dictionary<string, AssetBundle>();
+    public static readonly Dictionary<string, AssetBundle> bundle = new Dictionary<string, AssetBundle>();
     static List<string> bundlePaths = new List<string>();
 
     public static void LoadMeshes(string path)
