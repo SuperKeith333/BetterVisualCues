@@ -34,6 +34,7 @@ public partial class Plugin : BaseUnityPlugin
     private Dictionary<Item, float> ItemAnimationsToPlay = [];
     private Dictionary<Item, float> SecondaryItemAnimationsToPlay = [];
     private ConfigEntry<KeyCode>? reloadKey;
+    public static ConfigEntry<bool>? enableAncientIdlePulse;
 
     private void Awake()
     {
@@ -49,16 +50,21 @@ public partial class Plugin : BaseUnityPlugin
             "Reloads the Animations json files as well as any registered asset bundles"
         );
 
-        MeshRegistry.LoadMeshes("assets/meshes");
+        enableAncientIdlePulse = Config.Bind(
+            "General",
+            "Enable Ancient Idol Pulse",
+            true,
+            "Toggles the Pulsing Animation for the Ancient Idol's gems"
+        );
 
-        // MaterialRegistry.loadMaterialFromItem("Berrynana Peel Pink Variant", "M_BananaPink_Inside");
-        // MaterialRegistry.loadMaterialFromItem("Berrynana Peel Brown Variant", "M_BananaBrown_Inside");
+        MeshRegistry.LoadMeshes("assets/meshes");
 
         AnimationHandler.Init();
         AnimationHandler.registerCodeOverride("Anti-Zooka", new AntiZookaCodeOverride());
         AnimationHandler.registerCodeOverride("Cure-All", new CureAllCodeOverride());
         AnimationHandler.registerCodeOverride("RopeCannon", new RopeCannonCodeOverride());
         AnimationHandler.registerCodeOverride("ChainLauncher", new ChainLauncherCodeOverride());
+        AnimationHandler.registerCodeOverride("Ancient-Idol", new AncientIdolCodeOverride());
 
         SteamComms.Init(OnEvent);
 
@@ -84,7 +90,6 @@ public partial class Plugin : BaseUnityPlugin
         {
             if (item != null && AnimationHandler.IsItemSupported(item.name)) {
                 AnimationHandler.PlayUsingAnimation(item.name, item, progress);
-
             }
         }
 
@@ -100,14 +105,18 @@ public partial class Plugin : BaseUnityPlugin
             MeshRegistry.Unload();
             AnimationHandler.Unload();
             MaterialRegistry.Unload();
-
             MeshRegistry.reloadMeshes();
-            // MaterialRegistry.loadMaterialFromItem("Berrynana Peel Pink Variant", "M_BananaPink_Inside");
-            // MaterialRegistry.loadMaterialFromItem("Berrynana Peel Brown Variant", "M_BananaBrown_Inside");
             AnimationHandler.Init();
         }        
-        
 
+        
+        
+        foreach (Character character in Character.AllCharacters)
+        {
+            if (character == null || !character.IsPlayerControlled || !character.data.currentItem)
+                continue;
+            AnimationHandler.PlayIdleAnimation(character.data.currentItem.name, character.data.currentItem);
+        }
     }
 
     private void OnEvent(string sender, VisualCueEventType eventType, string json)

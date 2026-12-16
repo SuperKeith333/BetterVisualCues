@@ -1,0 +1,6 @@
+{
+    "ItemName": "AncientIdol",
+    "Objects": {},
+    "ThirdPersonUseAnim": "A_Scout_Use_Item",
+    "CodeOverride": "Ancient-Idol"
+}

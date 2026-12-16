@@ -218,6 +218,28 @@ public static class AnimationHandler
         playingAnimation = false;
     }
 
+    public static void PlayIdleAnimation(string ItemName, Item item)
+    {
+        Animation? animation = null;     
+        foreach (Animation anim in animations)
+        {
+            if (ItemName.Contains(anim.ItemName))
+                animation = anim;
+        }
+
+        if (animation == null)
+        {
+            Plugin.Log.LogError("Failed to Find Animation for " + ItemName);
+            return;
+        }
+
+        if (animation.CodeOverride != null)
+        {
+            if (codeOverrides.ContainsKey(animation.CodeOverride))
+                codeOverrides[animation.CodeOverride].IdleAnimation(ItemName, item);
+        }
+    }
+
     public static void PlayUsingAnimation(string ItemName, Item item, float progress)
     {
         Animation? animation = null;     
