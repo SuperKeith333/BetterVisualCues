@@ -1,52 +1,203 @@
 {
     "ItemName": "BalloonBunch",
     "Objects": {
-        "Ballon1": "Balloon/Balloon (1)",
-        "Ballon2": "Balloon/Balloon (2)",
-        "MainBunch": "Balloon"
+        "Balloon1": "Balloon/Balloon (1)",
+        "Balloon2": "Balloon/Balloon (2)",
+        "Balloon3": "Balloon/Balloon (3)",
+        "Left": "Hand_L",
+        "Right": "Hand_R"
     },
     "ThirdPersonUseAnim": "A_Scout_Use_Item",
+    "CodeOverride": "Balloon-Bunch",
+    "Created": [
+        {
+            "SetOriginalMesh": {"Object": "Balloon1"}
+        }
+    ],
     "UseAnimation": [
         {
-            "Time": 0.50,
-            "SetObjectActive": {"Object": "Ballon1", "Enabled": false}
+            "Time": 0.25,
+            "SetObjectPosition": {"Object": "Left", "X": 0.05, "Y": 0, "Z": 0}
+        },
+        {
+            "Time": 0.25,
+            "SetObjectPosition": {"Object": "Right", "X": -0.05, "Y": 0, "Z": 0}
+        },
+        {
+            "Time": 0.25,
+            "SetMesh": { "Object": "Balloon3", "Mesh": "Balloon Use 3"}
+        },
+        {
+            "Time": 0.25,
+            "SetMaterialSlot": { "Object": "Balloon3", "Slot": 1, "Material": "M_snow-UV"}
+        },
+        {
+            "Time": 0.25,
+            "SetObjectRotation": {"Object": "Balloon3", "X": 0, "Y": 0, "Z": 0}
+        },
+        {
+            "Time": 0.25,
+            "SetObjectPosition": {"Object": "Balloon3", "X": -0.457, "Y": -0.263, "Z": 4.04}
+        },
+        {
+            "Time": 0.5,
+            "SetMesh": { "Object": "Balloon1", "Mesh": "Balloon Use 3"}
+        },
+        {
+            "Time": 0.5,
+            "SetMaterialSlot": { "Object": "Balloon1", "Slot": 1, "Material": "M_snow-UV"}
+        },
+        {
+            "Time": 0.5,
+            "SetObjectRotation": {"Object": "Balloon1", "X": 346, "Y": 13, "Z": 0}
+        },
+        {
+            "Time": 0.5,
+            "SetObjectPosition": {"Object": "Balloon1", "X": 0.129, "Y": 0.751, "Z": 4.04}
         },
         {
             "Time": 0.75,
-            "SetObjectActive": {"Object": "Ballon2", "Enabled": false}
+            "SetMesh": { "Object": "Balloon2", "Mesh": "Balloon Use 3"}
+        },
+        {
+            "Time": 0.75,
+            "SetMaterialSlot": { "Object": "Balloon2", "Slot": 1, "Material": "M_snow-UV"}
+        },
+        {
+            "Time": 0.75,
+            "SetObjectRotation": {"Object": "Balloon2", "X": 358, "Y": 16, "Z": 0}
+        },
+        {
+            "Time": 0.75,
+            "SetObjectPosition": {"Object": "Balloon2", "X": 0.714, "Y": -0.263, "Z": 4.04}
         }
     ],
     "CancelUseAnimation": [
         {
-            "SetObjectActive": {"Object": "Ballon1", "Enabled": true}
+            "SetObjectPosition": {"Object": "Left", "X": -0.236, "Y": -0.196, "Z": -0.195}
         },
         {
-            "SetObjectActive": {"Object": "Ballon2", "Enabled": true}
+            "SetObjectPosition": {"Object": "Right", "X": 0.236, "Y": -0.196, "Z": -0.195}
+        },
+        {
+            "SetOriginalMesh": {"Object": "Balloon1"}
+        },
+        {
+            "SetOriginalMesh": {"Object": "Balloon2"}
+        },
+        {
+            "SetOriginalMesh": {"Object": "Balloon3"}
+        },
+        {
+            "SetObjectPosition": {"Object": "Balloon1", "X": 0.129, "Y":0.71, "Z": -0.04}
+        },
+        {
+            "SetObjectPosition": {"Object": "Balloon2", "X": 0.714, "Y": -0.263, "Z": -0.04}
+        },
+        {
+            "SetObjectPosition": {"Object": "Balloon3", "X": -0.457, "Y": -0.263, "Z": -0.04}
+        },
+        {
+            "SetObjectRotation": {"Object": "Balloon1", "X": 330, "Y": 0, "Z": 0}
+        },
+        {
+            "SetObjectRotation": {"Object": "Balloon2", "X": 14.4, "Y": 26.5, "Z": 243.4}
+        },
+        {
+            "SetObjectRotation": {"Object": "Balloon3", "X": 14.4, "Y": 333.4, "Z": 116.5}
         }
     ],
     "SecondaryUseAnimation": [
         {
-            "Time": 0,
-            "SetObjectRotation": {"Object": "MainBunch", "X": 315, "Y": 0, "Z": 0}
+            "Time": 0.25,
+            "SetObjectPosition": {"Object": "Left", "X": 0.05, "Y": 0, "Z": 0}
         },
         {
-            "Time": 0.50,
-            "SetObjectActive": {"Object": "Ballon1", "Enabled": false}
+            "Time": 0.25,
+            "SetObjectPosition": {"Object": "Right", "X": -0.05, "Y": 0, "Z": 0}
+        },
+        {
+            "Time": 0.25,
+            "SetMesh": { "Object": "Balloon3", "Mesh": "Balloon Use 3"}
+        },
+        {
+            "Time": 0.25,
+            "SetMaterialSlot": { "Object": "Balloon3", "Slot": 1, "Material": "M_snow-UV"}
+        },
+        {
+            "Time": 0.25,
+            "SetObjectRotation": {"Object": "Balloon3", "X": 0, "Y": 0, "Z": 0}
+        },
+        {
+            "Time": 0.25,
+            "SetObjectPosition": {"Object": "Balloon3", "X": -0.457, "Y": -0.263, "Z": 4.04}
+        },
+        {
+            "Time": 0.5,
+            "SetMesh": { "Object": "Balloon1", "Mesh": "Balloon Use 3"}
+        },
+        {
+            "Time": 0.5,
+            "SetMaterialSlot": { "Object": "Balloon1", "Slot": 1, "Material": "M_snow-UV"}
+        },
+        {
+            "Time": 0.5,
+            "SetObjectRotation": {"Object": "Balloon1", "X": 346, "Y": 13, "Z": 0}
+        },
+        {
+            "Time": 0.5,
+            "SetObjectPosition": {"Object": "Balloon1", "X": 0.129, "Y": 0.751, "Z": 4.04}
         },
         {
             "Time": 0.75,
-            "SetObjectActive": {"Object": "Ballon2", "Enabled": false}
+            "SetMesh": { "Object": "Balloon2", "Mesh": "Balloon Use 3"}
+        },
+        {
+            "Time": 0.75,
+            "SetMaterialSlot": { "Object": "Balloon2", "Slot": 1, "Material": "M_snow-UV"}
+        },
+        {
+            "Time": 0.75,
+            "SetObjectRotation": {"Object": "Balloon2", "X": 358, "Y": 16, "Z": 0}
+        },
+        {
+            "Time": 0.75,
+            "SetObjectPosition": {"Object": "Balloon2", "X": 0.714, "Y": -0.263, "Z": 4.04}
         }
     ],
     "CancelSecondaryUseAnimation": [
         {
-            "SetObjectActive": {"Object": "Ballon1", "Enabled": true}
+            "SetObjectPosition": {"Object": "Left", "X": -0.236, "Y": -0.196, "Z": -0.195}
         },
         {
-            "SetObjectActive": {"Object": "Ballon2", "Enabled": true}
+            "SetObjectPosition": {"Object": "Right", "X": 0.236, "Y": -0.196, "Z": -0.195}
         },
         {
-            "SetObjectRotation": {"Object": "MainBunch", "X": 270, "Y": 240, "Z": 0}
+            "SetOriginalMesh": {"Object": "Balloon1"}
+        },
+        {
+            "SetOriginalMesh": {"Object": "Balloon2"}
+        },
+        {
+            "SetOriginalMesh": {"Object": "Balloon3"}
+        },
+        {
+            "SetObjectPosition": {"Object": "Balloon1", "X": 0.129, "Y":0.71, "Z": -0.04}
+        },
+        {
+            "SetObjectPosition": {"Object": "Balloon2", "X": 0.714, "Y": -0.263, "Z": -0.04}
+        },
+        {
+            "SetObjectPosition": {"Object": "Balloon3", "X": -0.457, "Y": -0.263, "Z": -0.04}
+        },
+        {
+            "SetObjectRotation": {"Object": "Balloon1", "X": 330, "Y": 0, "Z": 0}
+        },
+        {
+            "SetObjectRotation": {"Object": "Balloon2", "X": 14.4, "Y": 26.5, "Z": 243.4}
+        },
+        {
+            "SetObjectRotation": {"Object": "Balloon3", "X": 14.4, "Y": 333.4, "Z": 116.5}
         }
     ]
 }
