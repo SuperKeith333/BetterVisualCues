@@ -1,7 +1,7 @@
 {
     "ItemName": "Anti-Rope Spool",
     "Objects": {
-        "MainMesh": "Mesa",
+        "MainMesh": "Mesh"
     },
     "ThirdPersonUseAnim": "A_Scout_Use_Item",
     "CodeOverride": "Anti-Rope-Spool"

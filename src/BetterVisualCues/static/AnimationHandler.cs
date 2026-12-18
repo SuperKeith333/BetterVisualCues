@@ -624,6 +624,12 @@ public static class AnimationHandler
             );
         }
 
+        if (animation.CodeOverride != null)
+        {
+            if (codeOverrides.ContainsKey(animation.CodeOverride))
+                codeOverrides[animation.CodeOverride].SecondaryBeingUsed(ItemName, item, progress);
+        }
+
         playingAnimation = true;
     }
 
@@ -966,6 +972,12 @@ public static class AnimationHandler
                 "{}",
                 Photon.Realtime.ReceiverGroup.Others
             );
+
+        if (animation.CodeOverride != null)
+        {
+            if (codeOverrides.ContainsKey(animation.CodeOverride))
+                codeOverrides[animation.CodeOverride].SecondaryUseCanceled(ItemName, item);
+        }
         playingAnimation = false;
     }
 
