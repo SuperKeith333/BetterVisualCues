@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using BetterVisualCues;
 using Newtonsoft.Json;
 using UnityEngine;
@@ -8,6 +9,8 @@ public static class AnimationHandler
     static readonly List<Animation> animations = [];
     static readonly List<string> supportedItemNames = [];
     static readonly Dictionary<string, BaseCodeOverride> codeOverrides = [];
+    public static Dictionary<Item, float> ItemAnimationsToPlay = [];
+    public static Dictionary<Item, float> SecondaryItemAnimationsToPlay = [];
     static bool playingAnimation;
 
     public static void Init()
@@ -985,6 +988,52 @@ public static class AnimationHandler
         {
             if (codeOverrides.ContainsKey(animation.CodeOverride))
                 codeOverrides[animation.CodeOverride].ItemDataUpdated(ItemName, instanceData, item);
+        }
+    }
+
+    public static void Update()
+    {
+        foreach (var item in ItemAnimationsToPlay.Keys.ToList())
+        {
+            if (item != null)
+                ItemAnimationsToPlay[item] += 1f / item.usingTimePrimary * Time.deltaTime;
+        }
+        foreach (var item in SecondaryItemAnimationsToPlay.Keys.ToList())
+        {
+            if (item != null)
+                SecondaryItemAnimationsToPlay[item] +=
+                    1f / item.totalSecondaryUsingTime * Time.deltaTime;
+        }
+
+        foreach (var (item, progress) in ItemAnimationsToPlay)
+        {
+            if (item != null && AnimationHandler.IsItemSupported(item.name))
+            {
+                AnimationHandler.PlayUsingAnimation(item.name, item, progress);
+            }
+        }
+
+        foreach (var (item, progress) in SecondaryItemAnimationsToPlay)
+        {
+            if (item != null && AnimationHandler.IsItemSupported(item.name))
+            {
+                AnimationHandler.PlaySecondaryUsingAnimation(item.name, item, progress);
+            }
+        }
+
+        foreach (Character character in Character.AllCharacters)
+        {
+            if (
+                character == null
+                || !character.IsPlayerControlled
+                || !character.data.currentItem
+                || !AnimationHandler.IsItemSupported(character.data.currentItem.name)
+            )
+                continue;
+            AnimationHandler.PlayIdleAnimation(
+                character.data.currentItem.name,
+                character.data.currentItem
+            );
         }
     }
 

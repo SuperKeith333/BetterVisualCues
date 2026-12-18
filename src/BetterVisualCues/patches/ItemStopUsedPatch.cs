@@ -11,15 +11,12 @@ static class ItemStopUsedPatch
 {
     static void Prefix(Item __instance)
     {
-        if (GUIManager.InPauseMenu)
+        if (GUIManager.InPauseMenu || !__instance.holderCharacter.IsLocal)
             return;
 
-        if (!__instance.holderCharacter.IsLocal)
-            return;
-
-        if (AnimationHandler.IsItemSupported(__instance.name) && __instance.castProgress > 0.01f) {
+        if (AnimationHandler.IsItemSupported(__instance.name) && __instance.castProgress > 0.01f)
+        {
             AnimationHandler.CancelAnimation(__instance.name, __instance);
         }
-        
     }
 }

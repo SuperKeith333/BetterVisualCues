@@ -16,44 +16,29 @@ public static class BackpackAnimation
         if (sliceData!.isBackpackWear || sliceData!.isJetpackFuelSlice)
             return;
         ItemSlot itemSlot = __instance.backpack.GetData().itemSlots[sliceData!.slotID];
-        if (itemSlot.IsEmpty() && (bool)Character.localCharacter.data.currentItem)
-        {
-            if ((bool)Character.localCharacter.data.currentItem)
-            {
-                CreateStashVisualCue(ref __instance.backpack, sliceData!.slotID);
-                MoveSlotUp(__instance.backpack.GetVisuals(), sliceData!.slotID);
+        if (
+            itemSlot.IsEmpty()
+            && (bool)Character.localCharacter.data.currentItem
+            && (bool)Character.localCharacter.data.currentItem
+        )
+            CreateStashVisualCue(
+                ref __instance.backpack,
+                sliceData!.slotID,
+                ref Character.localCharacter
+            );
 
-                BackpackVisualCueData data = new BackpackVisualCueData
-                {
-                    id = __instance.backpack.GetItemInstanceData().guid,
-                    slotID = sliceData!.slotID,
-                };
-                SteamComms.SendEvent(
-                    VisualCueEventType.START_BACKPACK_VISUAL_CUE,
-                    JsonConvert.SerializeObject(data),
-                    Photon.Realtime.ReceiverGroup.Others
-                );
-            }
-        }
-        else
-        {
-            Item prefab = itemSlot.prefab;
-            if (prefab != null)
-            {
-                MoveSlotUp(__instance.backpack.GetVisuals(), sliceData!.slotID);
+        MoveSlotUp(__instance.backpack.GetVisuals(), sliceData!.slotID);
 
-                BackpackVisualCueData data = new BackpackVisualCueData
-                {
-                    id = __instance.backpack.GetItemInstanceData().guid,
-                    slotID = sliceData!.slotID,
-                };
-                SteamComms.SendEvent(
-                    VisualCueEventType.START_BACKPACK_VISUAL_CUE,
-                    JsonConvert.SerializeObject(data),
-                    Photon.Realtime.ReceiverGroup.Others
-                );
-            }
-        }
+        BackpackVisualCueData data = new BackpackVisualCueData
+        {
+            id = __instance.backpack.GetItemInstanceData().guid,
+            slotID = sliceData!.slotID,
+        };
+        SteamComms.SendEvent(
+            VisualCueEventType.START_BACKPACK_VISUAL_CUE,
+            JsonConvert.SerializeObject(data),
+            Photon.Realtime.ReceiverGroup.Others
+        );
     }
 
     [HarmonyPatch(nameof(BackpackWheel.Dehover))]
@@ -66,45 +51,25 @@ public static class BackpackAnimation
         if (sliceData!.isBackpackWear || sliceData!.isJetpackFuelSlice)
             return;
         ItemSlot itemSlot = __instance.backpack.GetData().itemSlots[sliceData!.slotID];
-        if (itemSlot.IsEmpty() && (bool)Character.localCharacter.data.currentItem)
+        if (
+            itemSlot.IsEmpty()
+            && (bool)Character.localCharacter.data.currentItem
+            && (bool)Character.localCharacter.data.currentItem
+        )
+            DestroyStashVisualCue(ref Character.localCharacter);
+
+        MoveSlotDown(__instance.backpack.GetVisuals(), sliceData!.slotID);
+
+        BackpackVisualCueData data = new BackpackVisualCueData
         {
-            if ((bool)Character.localCharacter.data.currentItem)
-            {
-                DestroyStashVisualCue();
-
-                MoveSlotDown(__instance.backpack.GetVisuals(), sliceData!.slotID);
-
-                BackpackVisualCueData data = new BackpackVisualCueData
-                {
-                    id = __instance.backpack.GetItemInstanceData().guid,
-                    slotID = sliceData!.slotID,
-                };
-                SteamComms.SendEvent(
-                    VisualCueEventType.STOP_BACKPACK_VISUAL_CUE,
-                    JsonConvert.SerializeObject(data),
-                    Photon.Realtime.ReceiverGroup.Others
-                );
-            }
-        }
-        else
-        {
-            Item prefab = itemSlot.prefab;
-            if (prefab != null)
-            {
-                MoveSlotDown(__instance.backpack.GetVisuals(), sliceData!.slotID);
-
-                BackpackVisualCueData data = new BackpackVisualCueData
-                {
-                    id = __instance.backpack.GetItemInstanceData().guid,
-                    slotID = sliceData!.slotID,
-                };
-                SteamComms.SendEvent(
-                    VisualCueEventType.STOP_BACKPACK_VISUAL_CUE,
-                    JsonConvert.SerializeObject(data),
-                    Photon.Realtime.ReceiverGroup.Others
-                );
-            }
-        }
+            id = __instance.backpack.GetItemInstanceData().guid,
+            slotID = sliceData!.slotID,
+        };
+        SteamComms.SendEvent(
+            VisualCueEventType.STOP_BACKPACK_VISUAL_CUE,
+            JsonConvert.SerializeObject(data),
+            Photon.Realtime.ReceiverGroup.Others
+        );
     }
 
     [HarmonyPatch(nameof(BackpackWheel.Choose))]
@@ -127,7 +92,7 @@ public static class BackpackAnimation
             string name = Character.localCharacter.view.OwnerActorNr.ToString();
             if (visualItem != null && visualItem.gameObject.name.Contains(name))
             {
-                DestroyStashVisualCue();
+                DestroyStashVisualCue(ref Character.localCharacter);
 
                 var (b, backpackReference) = visualItem.backpackReference.Value;
                 BackpackVisualCueData data = new BackpackVisualCueData
@@ -209,31 +174,7 @@ public static class BackpackAnimation
         return false;
     }
 
-    public static void CreateStashVisualCue(ref BackpackReference reference, byte slotID)
-    {
-        GameObject gameObject = GameObject.Instantiate(
-            Character.localCharacter.data.currentItem.gameObject,
-            new Vector3(0f, -500f, 0f),
-            Quaternion.identity
-        );
-        gameObject.name += $" BackpackVisualCue[{Character.localCharacter.view.Owner}]";
-
-        Item item = gameObject.GetComponent<Item>();
-        Transform[] backpackSlots = reference.GetVisuals().backpackSlots;
-        item.backpackReference = Optionable<(byte, BackpackReference)>.Some((slotID, reference));
-        item.backpackSlotTransform = backpackSlots[slotID];
-        item.SetState(ItemState.InBackpack);
-
-        reference.GetVisuals().SetSpawnedBackpackItem(slotID, item);
-        reference
-            .GetVisuals()
-            .visualItems.Add(
-                slotID,
-                (gameObject, Character.localCharacter.data.currentItem.itemID)
-            );
-    }
-
-    public static void CreateNetworkedStashVisualCue(
+    public static void CreateStashVisualCue(
         ref BackpackReference reference,
         byte slotID,
         ref Character character
@@ -258,32 +199,7 @@ public static class BackpackAnimation
             .visualItems.Add(slotID, (gameObject, character.data.currentItem.itemID));
     }
 
-    public static void DestroyStashVisualCue()
-    {
-        GameObject? gameObject = null;
-        foreach (
-            GameObject obj in GameObject
-                .FindObjectsByType<GameObject>(FindObjectsSortMode.None)
-                .Where(obj => obj.name.Contains("BackpackVisualCue"))
-                .ToArray()
-        )
-        {
-            if (obj.name.Contains(Character.localCharacter.view.OwnerActorNr.ToString()))
-            {
-                gameObject = obj;
-                break;
-            }
-        }
-        if (!gameObject)
-            return;
-
-        var (b, backpackReference) = gameObject.GetComponent<Item>().backpackReference.Value;
-        backpackReference.GetData().itemSlots[b].EmptyOut();
-        GameObject.Destroy(gameObject);
-        backpackReference.GetVisuals().visualItems.Remove(b);
-    }
-
-    public static void DestroyNetworkedStashVisualCue(ref Character player)
+    public static void DestroyStashVisualCue(ref Character player)
     {
         GameObject? gameObject = null;
         foreach (

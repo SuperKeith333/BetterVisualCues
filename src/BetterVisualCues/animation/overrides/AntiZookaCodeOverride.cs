@@ -4,29 +4,15 @@ public class AntiZookaCodeOverride : BaseCodeOverride
 {
     public override void Created(string ItemName, Item item)
     {
-        item.transform.Find("Anti-Zooka").GetComponent<MeshFilter>().sharedMesh = MeshRegistry.Get("Anti_Zooka_New");
-        if (item.HasData(DataEntryKey.ItemUses)) {
-            if (item.GetData<OptionableIntItemData>(DataEntryKey.ItemUses).Value == 3) {
-                var newAntiSphere = GameObject.Instantiate(item.transform.Find("Anti-Zooka/Shell/AntiSphere"), item.transform.Find("Anti-Zooka/Shell"));
-                newAntiSphere.localScale = new Vector3(0.4f, 0.4f, 0.4f);
-                newAntiSphere.localPosition = new Vector3(-0.017f, 2.5f, 0.125f);
-                newAntiSphere.localRotation = Quaternion.identity;
-                newAntiSphere.name = "AmmoSphere";
-            }
-            if (item.GetData<OptionableIntItemData>(DataEntryKey.ItemUses).Value >= 2) {
-                var newAntiSphere = GameObject.Instantiate(item.transform.Find("Anti-Zooka/Shell/AntiSphere"), item.transform.Find("Anti-Zooka/Shell"));
-                newAntiSphere.localScale = new Vector3(0.4f, 0.4f, 0.4f);
-                newAntiSphere.localPosition = new Vector3(-0.017f, 2.91f, 0.15f);
-                newAntiSphere.localRotation = Quaternion.identity;
-                newAntiSphere.name = "AmmoSphere";
-            }
-            if (item.GetData<OptionableIntItemData>(DataEntryKey.ItemUses).Value >= 1) {
-                var newAntiSphere = GameObject.Instantiate(item.transform.Find("Anti-Zooka/Shell/AntiSphere"), item.transform.Find("Anti-Zooka/Shell"));
-                newAntiSphere.localScale = new Vector3(0.4f, 0.4f, 0.4f);
-                newAntiSphere.localPosition = new Vector3(-0.017f, 3.27f, 0.125f);
-                newAntiSphere.localRotation = Quaternion.identity;
-                newAntiSphere.name = "AmmoSphere";
-            }
+        item.transform.Find("Anti-Zooka").GetComponent<MeshFilter>().sharedMesh = MeshRegistry.Get(
+            "Anti_Zooka_New"
+        );
+        if (item.HasData(DataEntryKey.ItemUses))
+        {
+            CreateAmmoSpheres(
+                item,
+                item.GetData<OptionableIntItemData>(DataEntryKey.ItemUses).Value
+            );
         }
     }
 
@@ -45,28 +31,49 @@ public class AntiZookaCodeOverride : BaseCodeOverride
             }
         }
 
-        if (instanceData.HasData(DataEntryKey.ItemUses)) {
-            if (((OptionableIntItemData)instanceData.data[DataEntryKey.ItemUses]).Value == 3) {
-                var newAntiSphere = GameObject.Instantiate(item.transform.Find("Anti-Zooka/Shell/AntiSphere"), item.transform.Find("Anti-Zooka/Shell"));
-                newAntiSphere.localScale = new Vector3(0.4f, 0.4f, 0.4f);
-                newAntiSphere.localPosition = new Vector3(-0.017f, 2.5f, 0.125f);
-                newAntiSphere.localRotation = Quaternion.identity;
-                newAntiSphere.name = "AmmoSphere";
-            }
-            if (((OptionableIntItemData)instanceData.data[DataEntryKey.ItemUses]).Value>= 2) {
-               var newAntiSphere = GameObject.Instantiate(item.transform.Find("Anti-Zooka/Shell/AntiSphere"), item.transform.Find("Anti-Zooka/Shell"));
-                newAntiSphere.localScale = new Vector3(0.4f, 0.4f, 0.4f);
-                newAntiSphere.localPosition = new Vector3(-0.017f, 2.91f, 0.15f);
-                newAntiSphere.localRotation = Quaternion.identity;
-                newAntiSphere.name = "AmmoSphere";
-            }
-            if (((OptionableIntItemData)instanceData.data[DataEntryKey.ItemUses]).Value >= 1) {
-                var newAntiSphere = GameObject.Instantiate(item.transform.Find("Anti-Zooka/Shell/AntiSphere"), item.transform.Find("Anti-Zooka/Shell"));
-                newAntiSphere.localScale = new Vector3(0.4f, 0.4f, 0.4f);
-                newAntiSphere.localPosition = new Vector3(-0.017f, 3.27f, 0.125f);
-                newAntiSphere.localRotation = Quaternion.identity;
-                newAntiSphere.name = "AmmoSphere";
-            }
+        if (instanceData.HasData(DataEntryKey.ItemUses))
+        {
+            CreateAmmoSpheres(
+                item,
+                ((OptionableIntItemData)instanceData.data[DataEntryKey.ItemUses]).Value
+            );
+        }
+    }
+
+    public void CreateAmmoSpheres(Item item, int value)
+    {
+        if (value == 3)
+        {
+            var newAntiSphere = GameObject.Instantiate(
+                item.transform.Find("Anti-Zooka/Shell/AntiSphere"),
+                item.transform.Find("Anti-Zooka/Shell")
+            );
+            newAntiSphere.localScale = new Vector3(0.4f, 0.4f, 0.4f);
+            newAntiSphere.localPosition = new Vector3(-0.017f, 2.5f, 0.125f);
+            newAntiSphere.localRotation = Quaternion.identity;
+            newAntiSphere.name = "AmmoSphere";
+        }
+        if (value >= 2)
+        {
+            var newAntiSphere = GameObject.Instantiate(
+                item.transform.Find("Anti-Zooka/Shell/AntiSphere"),
+                item.transform.Find("Anti-Zooka/Shell")
+            );
+            newAntiSphere.localScale = new Vector3(0.4f, 0.4f, 0.4f);
+            newAntiSphere.localPosition = new Vector3(-0.017f, 2.91f, 0.15f);
+            newAntiSphere.localRotation = Quaternion.identity;
+            newAntiSphere.name = "AmmoSphere";
+        }
+        if (value >= 1)
+        {
+            var newAntiSphere = GameObject.Instantiate(
+                item.transform.Find("Anti-Zooka/Shell/AntiSphere"),
+                item.transform.Find("Anti-Zooka/Shell")
+            );
+            newAntiSphere.localScale = new Vector3(0.4f, 0.4f, 0.4f);
+            newAntiSphere.localPosition = new Vector3(-0.017f, 3.27f, 0.125f);
+            newAntiSphere.localRotation = Quaternion.identity;
+            newAntiSphere.name = "AmmoSphere";
         }
     }
 }

@@ -1,22 +1,15 @@
 using BetterVisualCues;
 using Newtonsoft.Json;
 using UnityEngine;
+using UnityEngine.PlayerLoop;
 
 public class CureAllCodeOverride : BaseCodeOverride
 {
     public override void Created(string ItemName, Item item)
     {
-        if (item.HasData(DataEntryKey.ItemUses)) {
-            if (item.GetData<OptionableIntItemData>(DataEntryKey.ItemUses).Value == 2)
-            {
-                item.transform.Find("Jug/Jug (1)").GetComponent<MeshFilter>().sharedMesh = MeshRegistry.Get("CureAll_2_Uses");
-                item.transform.Find("Jug/Jug (1)").localPosition = new Vector3(0, 0, -1);
-            }            
-            else if (item.GetData<OptionableIntItemData>(DataEntryKey.ItemUses).Value == 1)
-            {
-                item.transform.Find("Jug/Jug (1)").GetComponent<MeshFilter>().sharedMesh = MeshRegistry.Get("CureAll_1_Use");
-                item.transform.Find("Jug/Jug (1)").localPosition = new Vector3(0, 0, -1);
-            }
+        if (item.HasData(DataEntryKey.ItemUses))
+        {
+            UpdateCureAll(item, item.GetData<OptionableIntItemData>(DataEntryKey.ItemUses).Value);
         }
     }
 
@@ -34,17 +27,28 @@ public class CureAllCodeOverride : BaseCodeOverride
 
     public override void ItemDataUpdated(string ItemName, ItemInstanceData instanceData, Item item)
     {
-        if (instanceData.HasData(DataEntryKey.ItemUses)) {
-            if (((OptionableIntItemData)instanceData.data[DataEntryKey.ItemUses]).Value == 2)
-            {
-                item.transform.Find("Jug/Jug (1)").GetComponent<MeshFilter>().sharedMesh = MeshRegistry.Get("CureAll_2_Uses");
-                item.transform.Find("Jug/Jug (1)").localPosition = new Vector3(0, 0, -1);
-            }            
-            else if (((OptionableIntItemData)instanceData.data[DataEntryKey.ItemUses]).Value == 1)
-            {
-                item.transform.Find("Jug/Jug (1)").GetComponent<MeshFilter>().sharedMesh = MeshRegistry.Get("CureAll_1_Use");
-                item.transform.Find("Jug/Jug (1)").localPosition = new Vector3(0, 0, -1);
-            }
+        if (instanceData.HasData(DataEntryKey.ItemUses))
+        {
+            UpdateCureAll(
+                item,
+                ((OptionableIntItemData)instanceData.data[DataEntryKey.ItemUses]).Value
+            );
+        }
+    }
+
+    public void UpdateCureAll(Item item, int value)
+    {
+        if (value == 2)
+        {
+            item.transform.Find("Jug/Jug (1)").GetComponent<MeshFilter>().sharedMesh =
+                MeshRegistry.Get("CureAll_2_Uses");
+            item.transform.Find("Jug/Jug (1)").localPosition = new Vector3(0, 0, -1);
+        }
+        else if (value == 1)
+        {
+            item.transform.Find("Jug/Jug (1)").GetComponent<MeshFilter>().sharedMesh =
+                MeshRegistry.Get("CureAll_1_Use");
+            item.transform.Find("Jug/Jug (1)").localPosition = new Vector3(0, 0, -1);
         }
     }
 }
