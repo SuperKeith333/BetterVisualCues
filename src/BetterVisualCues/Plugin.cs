@@ -51,6 +51,7 @@ public partial class Plugin : BaseUnityPlugin
         AnimationHandler.registerCodeOverride("RopeCannon", new RopeCannonCodeOverride());
         AnimationHandler.registerCodeOverride("ChainLauncher", new ChainLauncherCodeOverride());
         AnimationHandler.registerCodeOverride("Ancient-Idol", new AncientIdolCodeOverride());
+        AnimationHandler.registerCodeOverride("Anti-Rope-Spool", new AntiRopeSpoolCodeOverride());
 
         _harmony.PatchAll(Assembly.GetExecutingAssembly());
         Log.LogInfo($"Plugin {Name} is loaded!");

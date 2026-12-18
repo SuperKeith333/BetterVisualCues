@@ -4,7 +4,11 @@ public class ChainLauncherCodeOverride : BaseCodeOverride
 {
     public override void BeingUsed(string ItemName, Item item, float progress)
     {
-        Vector3 offset = new Vector3(Random.Range(-progress, progress) / 32, Random.Range(-progress, progress) / 32, Random.Range(-progress, progress) / 32);
+        Vector3 offset = new Vector3(
+            Random.Range(-progress, progress) / 64,
+            Random.Range(-progress, progress) / 64,
+            Random.Range(-progress, progress) / 64
+        );
         item.transform.Find("RopeCannon (1)").localPosition += offset;
         item.transform.Find("HideOnFire (1)").localPosition += offset;
     }

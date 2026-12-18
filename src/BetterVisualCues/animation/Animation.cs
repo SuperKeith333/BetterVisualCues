@@ -8,7 +8,6 @@ public class Animation
     public required string ThirdPersonUseAnim { get; set; }
     public float? PrimaryUseTime { get; set; }
     public float? SecondaryUseTime { get; set; }
-    public string? OriginalMesh { get; set; }
     public string? CodeOverride { get; set; }
     public List<AnimationStep>? LoadMaterials { get; set; }
     public List<AnimationStep>? Created { get; set; }
