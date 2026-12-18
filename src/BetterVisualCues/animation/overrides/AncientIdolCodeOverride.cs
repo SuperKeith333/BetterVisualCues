@@ -43,7 +43,7 @@ public class AncientIdolCodeOverride : BaseCodeOverride
 public class AncientIdolPulseComponent : MonoBehaviour
 {
     public bool movingForward = true;
-    public float pulseSpeed = 4f;
+    public float pulseSpeed = 0.5f;
 
     public void Update()
     {
@@ -52,7 +52,7 @@ public class AncientIdolPulseComponent : MonoBehaviour
         Light redLight = transform.Find("RedLight").GetComponent<Light>();
         Light blueLight = transform.Find("BlueLight").GetComponent<Light>();
         AncientIdolPulseComponent pulseComponent = transform.GetComponent<AncientIdolPulseComponent>();
-        if (redLight.intensity >= 5)
+        if (redLight.intensity >= 1.5f)
             pulseComponent.movingForward = false;
         else if (redLight.intensity <= 0)
             pulseComponent.movingForward = true;

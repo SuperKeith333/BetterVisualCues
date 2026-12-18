@@ -30,7 +30,7 @@ public partial class Plugin : BaseUnityPlugin
 {
     internal static ManualLogSource Log { get; private set; } = null!;
     public static string ModLocation = "";
-    private readonly Harmony _harmony = new (Id);
+    private readonly Harmony _harmony = new(Id);
     private Dictionary<Item, float> ItemAnimationsToPlay = [];
     private Dictionary<Item, float> SecondaryItemAnimationsToPlay = [];
     private ConfigEntry<KeyCode>? reloadKey;
@@ -82,20 +82,22 @@ public partial class Plugin : BaseUnityPlugin
         foreach (var item in SecondaryItemAnimationsToPlay.Keys.ToList())
         {
             if (item != null)
-                SecondaryItemAnimationsToPlay[item] += 1f / item.totalSecondaryUsingTime * Time.deltaTime;
+                SecondaryItemAnimationsToPlay[item] +=
+                    1f / item.totalSecondaryUsingTime * Time.deltaTime;
         }
-
 
         foreach (var (item, progress) in ItemAnimationsToPlay)
         {
-            if (item != null && AnimationHandler.IsItemSupported(item.name)) {
+            if (item != null && AnimationHandler.IsItemSupported(item.name))
+            {
                 AnimationHandler.PlayUsingAnimation(item.name, item, progress);
             }
         }
 
         foreach (var (item, progress) in SecondaryItemAnimationsToPlay)
         {
-            if (item != null && AnimationHandler.IsItemSupported(item.name)) {
+            if (item != null && AnimationHandler.IsItemSupported(item.name))
+            {
                 AnimationHandler.PlaySecondaryUsingAnimation(item.name, item, progress);
             }
         }
@@ -107,28 +109,36 @@ public partial class Plugin : BaseUnityPlugin
             MaterialRegistry.Unload();
             MeshRegistry.reloadMeshes();
             AnimationHandler.Init();
-        }        
+        }
 
-        
-        
         foreach (Character character in Character.AllCharacters)
         {
-            if (character == null || !character.IsPlayerControlled || !character.data.currentItem)
+            if (
+                character == null
+                || !character.IsPlayerControlled
+                || !character.data.currentItem
+                || !AnimationHandler.IsItemSupported(character.data.currentItem.name)
+            )
                 continue;
-            AnimationHandler.PlayIdleAnimation(character.data.currentItem.name, character.data.currentItem);
+            AnimationHandler.PlayIdleAnimation(
+                character.data.currentItem.name,
+                character.data.currentItem
+            );
         }
     }
 
     private void OnEvent(string sender, VisualCueEventType eventType, string json)
     {
-        var player = PlayerHandler.GetPlayerCharacter(PhotonNetwork.PlayerList.FirstOrDefault(p => p.NickName == sender));
-        AnimationData? animData = JsonConvert.DeserializeObject<AnimationData>(json);
+        var player = PlayerHandler.GetPlayerCharacter(
+            PhotonNetwork.PlayerList.FirstOrDefault(p => p.NickName == sender)
+        );
 
         switch (eventType)
         {
             case VisualCueEventType.PLAY_USE_ANIM:
                 if (player.data.currentItem == null)
                     break;
+                AnimationData? animData = JsonConvert.DeserializeObject<AnimationData>(json);
                 ItemAnimationsToPlay[player.data.currentItem] = 0;
 
                 if (animData != null)
@@ -137,17 +147,22 @@ public partial class Plugin : BaseUnityPlugin
             case VisualCueEventType.CANCEL_USE_ANIM:
                 if (player.data.currentItem == null)
                     break;
+                animData = JsonConvert.DeserializeObject<AnimationData>(json);
                 ItemAnimationsToPlay.Remove(player.data.currentItem);
 
                 if (animData != null)
                     player.refs.animator.Play("A_Scout_Land", 0, 0);
-                
+
                 if (AnimationHandler.IsItemSupported(player.data.currentItem.name))
-                    AnimationHandler.CancelAnimation(player.data.currentItem.name, player.data.currentItem);
+                    AnimationHandler.CancelAnimation(
+                        player.data.currentItem.name,
+                        player.data.currentItem
+                    );
                 break;
             case VisualCueEventType.PLAY_SECONDARY_USE_ANIM:
                 if (player.data.currentItem == null)
                     break;
+                animData = JsonConvert.DeserializeObject<AnimationData>(json);
                 SecondaryItemAnimationsToPlay[player.data.currentItem] = 0;
 
                 if (animData != null)
@@ -156,13 +171,109 @@ public partial class Plugin : BaseUnityPlugin
             case VisualCueEventType.CANCEL_SECONDARY_USE_ANIM:
                 if (player.data.currentItem == null)
                     break;
+                animData = JsonConvert.DeserializeObject<AnimationData>(json);
                 SecondaryItemAnimationsToPlay.Remove(player.data.currentItem);
 
                 if (animData != null)
                     player.refs.animator.Play("A_Scout_Land", 0, 0);
-                
+
                 if (AnimationHandler.IsItemSupported(player.data.currentItem.name))
-                    AnimationHandler.CancelSecondaryAnimation(player.data.currentItem.name, player.data.currentItem);
+                    AnimationHandler.CancelSecondaryAnimation(
+                        player.data.currentItem.name,
+                        player.data.currentItem
+                    );
+                break;
+            case VisualCueEventType.START_BACKPACK_VISUAL_CUE:
+                BackpackVisualCueData backpackVisualCueData =
+                    JsonConvert.DeserializeObject<BackpackVisualCueData>(json)!;
+
+                BackpackReference reference = new();
+                foreach (Item item in Item.ALL_ITEMS)
+                {
+                    if (item == null)
+                        continue;
+
+                    if (
+                        item is Backpack
+                        && item.data != null
+                        && item.data.guid == backpackVisualCueData.id
+                    )
+                    {
+                        reference = BackpackReference.GetFromBackpackItem(item);
+                        break;
+                    }
+                }
+                if (reference.view == null)
+                    break;
+
+                reference
+                    .GetVisuals()
+                    .TryGetSpawnedItem(backpackVisualCueData.slotID, out Item visualItem);
+                string name = player.view.OwnerActorNr.ToString();
+                reference.TryGetBackpackItem(out Backpack bag);
+                if (visualItem != null && visualItem.gameObject.name.Contains(name))
+                {
+                    BackpackAnimation.DestroyNetworkedStashVisualCue(ref player);
+
+                    BackpackAnimation.MoveSlotDown(
+                        reference.GetVisuals(),
+                        backpackVisualCueData.slotID
+                    );
+                }
+
+                if (reference.GetData().itemSlots[backpackVisualCueData.slotID].IsEmpty())
+                {
+                    BackpackAnimation.CreateNetworkedStashVisualCue(
+                        ref reference,
+                        backpackVisualCueData.slotID,
+                        ref player
+                    );
+                }
+                BackpackAnimation.MoveSlotUp(reference.GetVisuals(), backpackVisualCueData.slotID);
+                break;
+            case VisualCueEventType.STOP_BACKPACK_VISUAL_CUE:
+                backpackVisualCueData = JsonConvert.DeserializeObject<BackpackVisualCueData>(json)!;
+
+                reference = new();
+                foreach (Item item in Item.ALL_ITEMS)
+                {
+                    if (item == null)
+                        continue;
+
+                    if (
+                        item is Backpack
+                        && item.data != null
+                        && item.data.guid == backpackVisualCueData.id
+                    )
+                    {
+                        reference = BackpackReference.GetFromBackpackItem(item);
+                        break;
+                    }
+                }
+                if (reference.view == null)
+                    break;
+
+                reference
+                    .GetVisuals()
+                    .TryGetSpawnedItem(backpackVisualCueData.slotID, out visualItem);
+                name = player.view.OwnerActorNr.ToString();
+                if (visualItem != null && visualItem.gameObject.name.Contains(name))
+                {
+                    BackpackAnimation.DestroyNetworkedStashVisualCue(ref player);
+
+                    BackpackAnimation.MoveSlotDown(
+                        reference.GetVisuals(),
+                        backpackVisualCueData.slotID
+                    );
+                }
+                else if (visualItem != null && !visualItem.gameObject.name.Contains(name))
+                {
+                    BackpackAnimation.MoveSlotDown(
+                        reference.GetVisuals(),
+                        backpackVisualCueData.slotID
+                    );
+                }
+
                 break;
         }
     }

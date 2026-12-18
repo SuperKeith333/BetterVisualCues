@@ -24,7 +24,10 @@ public static class AnimationHandler
                 foreach (AnimationStep step in animation.LoadMaterials)
                 {
                     if (step.LoadMaterial != null)
-                        MaterialRegistry.loadMaterialFromItem(step.LoadMaterial.Item, step.LoadMaterial.Material);
+                        MaterialRegistry.loadMaterialFromItem(
+                            step.LoadMaterial.Item,
+                            step.LoadMaterial.Material
+                        );
                 }
             }
         }
@@ -50,7 +53,7 @@ public static class AnimationHandler
 
     public static void ItemCreated(string ItemName, Item item)
     {
-        Animation? animation = null;     
+        Animation? animation = null;
         foreach (Animation anim in animations)
         {
             if (ItemName.Contains(anim.ItemName))
@@ -63,30 +66,53 @@ public static class AnimationHandler
             return;
         }
 
-        if (animation.Created != null) {
-            foreach (AnimationStep step in animation.Created) {
-                if (step.SetOriginalMesh != null) {
+        if (animation.Created != null)
+        {
+            foreach (AnimationStep step in animation.Created)
+            {
+                if (step.SetOriginalMesh != null)
+                {
                     string name = animation.ItemName;
                     if (step.SetOriginalMesh.Tag != null)
                         name = step.SetOriginalMesh.Tag;
-                    if (MeshRegistry.GetOriginal(name) == null) {
-                        MeshRegistry.SetOriginal(name, item.transform.Find(animation.Objects[step.SetOriginalMesh.Object]).GetComponent<MeshFilter>().sharedMesh);
-                        
+                    if (
+                        MeshRegistry.GetOriginal(name) == null
+                        && item.transform.Find(animation.Objects[step.SetOriginalMesh.Object])
+                            != null
+                    )
+                    {
+                        MeshRegistry.SetOriginal(
+                            name,
+                            item.transform.Find(animation.Objects[step.SetOriginalMesh.Object])
+                                .GetComponent<MeshFilter>()
+                                .sharedMesh
+                        );
                     }
                 }
 
-                if (step.SetOriginalSkinnedMesh != null) {
+                if (step.SetOriginalSkinnedMesh != null)
+                {
                     string name = animation.ItemName;
                     if (step.SetOriginalSkinnedMesh.Tag != null)
                         name = step.SetOriginalSkinnedMesh.Tag;
-                    if (MeshRegistry.GetOriginal(name) == null) {
-                        MeshRegistry.SetOriginal(name, item.transform.Find(animation.Objects[step.SetOriginalSkinnedMesh.Object]).GetComponent<SkinnedMeshRenderer>().sharedMesh);
-                        
+                    if (MeshRegistry.GetOriginal(name) == null)
+                    {
+                        MeshRegistry.SetOriginal(
+                            name,
+                            item.transform.Find(
+                                    animation.Objects[step.SetOriginalSkinnedMesh.Object]
+                                )
+                                .GetComponent<SkinnedMeshRenderer>()
+                                .sharedMesh
+                        );
                     }
                 }
 
                 if (step.SetMesh != null)
-                    item.transform.Find(animation.Objects[step.SetMesh.Object]).GetComponent<MeshFilter>().sharedMesh = MeshRegistry.Get(step.SetMesh.Mesh);
+                    item
+                        .transform.Find(animation.Objects[step.SetMesh.Object])
+                        .GetComponent<MeshFilter>()
+                        .sharedMesh = MeshRegistry.Get(step.SetMesh.Mesh);
 
                 if (step.SetSkinnedMesh != null)
                 {
@@ -103,9 +129,14 @@ public static class AnimationHandler
                         continue;
 
                     Dictionary<string, Transform> boneMap = new Dictionary<string, Transform>();
-                    Transform rootBone = item.transform.Find(animation.Objects[step.SetSkinnedMesh.RootBone!]);
-                    SkinnedMeshRenderer sourceRenderer = fbx.GetComponentInChildren<SkinnedMeshRenderer>();
-                    SkinnedMeshRenderer targetRenderer = item.transform.Find(animation.Objects[step.SetSkinnedMesh.Object]).GetComponent<SkinnedMeshRenderer>();
+                    Transform rootBone = item.transform.Find(
+                        animation.Objects[step.SetSkinnedMesh.RootBone!]
+                    );
+                    SkinnedMeshRenderer sourceRenderer =
+                        fbx.GetComponentInChildren<SkinnedMeshRenderer>();
+                    SkinnedMeshRenderer targetRenderer = item
+                        .transform.Find(animation.Objects[step.SetSkinnedMesh.Object])
+                        .GetComponent<SkinnedMeshRenderer>();
 
                     foreach (Transform bone in rootBone.GetComponentsInChildren<Transform>(true))
                     {
@@ -130,18 +161,26 @@ public static class AnimationHandler
                     // 3. Apply the new mesh, materials, and remapped bones
                     targetRenderer.sharedMesh = sourceRenderer.sharedMesh;
                     targetRenderer.bones = newBones;
-                    
-                    if (sourceRenderer.rootBone != null && boneMap.TryGetValue(sourceRenderer.rootBone.name, out Transform newRoot))
+
+                    if (
+                        sourceRenderer.rootBone != null
+                        && boneMap.TryGetValue(sourceRenderer.rootBone.name, out Transform newRoot)
+                    )
                     {
                         targetRenderer.rootBone = newRoot;
                     }
                 }
-            
+
                 if (step.SetMaterialSlot != null)
                 {
                     List<Material?> materials = [];
 
-                    foreach (Material mat in item.transform.Find(animation.Objects[step.SetMaterialSlot.Object]).GetComponent<MeshRenderer>().sharedMaterials)
+                    foreach (
+                        Material mat in item
+                            .transform.Find(animation.Objects[step.SetMaterialSlot.Object])
+                            .GetComponent<MeshRenderer>()
+                            .sharedMaterials
+                    )
                     {
                         materials.Add(mat);
                     }
@@ -151,9 +190,14 @@ public static class AnimationHandler
                         materials.Add(null);
                     }
 
-                    materials[step.SetMaterialSlot.Slot] = MaterialRegistry.GetMaterial(step.SetMaterialSlot.Material);
+                    materials[step.SetMaterialSlot.Slot] = MaterialRegistry.GetMaterial(
+                        step.SetMaterialSlot.Material
+                    );
 
-                    item.transform.Find(animation.Objects[step.SetMaterialSlot.Object]).GetComponent<MeshRenderer>().sharedMaterials = materials.ToArray();
+                    item
+                        .transform.Find(animation.Objects[step.SetMaterialSlot.Object])
+                        .GetComponent<MeshRenderer>()
+                        .sharedMaterials = materials.ToArray();
                 }
             }
         }
@@ -167,7 +211,7 @@ public static class AnimationHandler
 
     public static void FinishedUse(string ItemName, Item item)
     {
-        Animation? animation = null;     
+        Animation? animation = null;
         foreach (Animation anim in animations)
         {
             if (ItemName.Contains(anim.ItemName))
@@ -187,14 +231,17 @@ public static class AnimationHandler
         }
 
         if (item.holderCharacter.IsLocal)
-            SteamComms.SendEvent(VisualCueEventType.CANCEL_USE_ANIM, "{}", Photon.Realtime.ReceiverGroup.Others);
+            SteamComms.SendEvent(
+                VisualCueEventType.CANCEL_USE_ANIM,
+                "{}",
+                Photon.Realtime.ReceiverGroup.Others
+            );
         playingAnimation = false;
     }
 
-
     public static void FinishedSecondaryUse(string ItemName, Item item)
     {
-        Animation? animation = null;     
+        Animation? animation = null;
         foreach (Animation anim in animations)
         {
             if (ItemName.Contains(anim.ItemName))
@@ -214,13 +261,17 @@ public static class AnimationHandler
         }
 
         if (item.holderCharacter.IsLocal)
-            SteamComms.SendEvent(VisualCueEventType.CANCEL_SECONDARY_USE_ANIM, "{}", Photon.Realtime.ReceiverGroup.Others);
+            SteamComms.SendEvent(
+                VisualCueEventType.CANCEL_SECONDARY_USE_ANIM,
+                "{}",
+                Photon.Realtime.ReceiverGroup.Others
+            );
         playingAnimation = false;
     }
 
     public static void PlayIdleAnimation(string ItemName, Item item)
     {
-        Animation? animation = null;     
+        Animation? animation = null;
         foreach (Animation anim in animations)
         {
             if (ItemName.Contains(anim.ItemName))
@@ -242,7 +293,7 @@ public static class AnimationHandler
 
     public static void PlayUsingAnimation(string ItemName, Item item, float progress)
     {
-        Animation? animation = null;     
+        Animation? animation = null;
         foreach (Animation anim in animations)
         {
             if (ItemName.Contains(anim.ItemName))
@@ -255,34 +306,77 @@ public static class AnimationHandler
             return;
         }
 
-        if (animation.UseAnimation != null) {
+        if (animation.UseAnimation != null)
+        {
             foreach (AnimationStep step in animation.UseAnimation)
             {
                 if (progress < step.Time - 0.05f || progress > step.Time + 0.05f)
                     continue;
                 if (step.SetMesh != null)
-                    item.transform.Find(animation.Objects[step.SetMesh.Object]).GetComponent<MeshFilter>().sharedMesh = MeshRegistry.Get(step.SetMesh.Mesh);
+                    item
+                        .transform.Find(animation.Objects[step.SetMesh.Object])
+                        .GetComponent<MeshFilter>()
+                        .sharedMesh = MeshRegistry.Get(step.SetMesh.Mesh);
 
                 if (step.SetObjectActive != null)
-                    item.transform.Find(animation.Objects[step.SetObjectActive.Object]).gameObject.SetActive(step.SetObjectActive.Enabled);
-                
+                    item.transform.Find(animation.Objects[step.SetObjectActive.Object])
+                        .gameObject.SetActive(step.SetObjectActive.Enabled);
+
                 if (step.SetObjectRotation != null)
-                    item.transform.Find(animation.Objects[step.SetObjectRotation.Object]).localRotation = Quaternion.Euler(step.SetObjectRotation.X, step.SetObjectRotation.Y, step.SetObjectRotation.Z);
+                    item
+                        .transform.Find(animation.Objects[step.SetObjectRotation.Object])
+                        .localRotation = Quaternion.Euler(
+                        step.SetObjectRotation.X,
+                        step.SetObjectRotation.Y,
+                        step.SetObjectRotation.Z
+                    );
 
                 if (step.SetObjectPosition != null)
-                    item.transform.Find(animation.Objects[step.SetObjectPosition.Object]).localPosition = new Vector3(step.SetObjectPosition.X, step.SetObjectPosition.Y, step.SetObjectPosition.Z);
-            
+                    item
+                        .transform.Find(animation.Objects[step.SetObjectPosition.Object])
+                        .localPosition = new Vector3(
+                        step.SetObjectPosition.X,
+                        step.SetObjectPosition.Y,
+                        step.SetObjectPosition.Z
+                    );
+
                 if (step.SetRandomPosition != null)
-                    item.transform.Find(animation.Objects[step.SetRandomPosition.Object]).localPosition = new Vector3(
-                        item.transform.Find(animation.Objects[step.SetRandomPosition.Object]).localPosition.x + Random.Range(-step.SetRandomPosition.MaxOffset, step.SetRandomPosition.MaxOffset), 
-                        item.transform.Find(animation.Objects[step.SetRandomPosition.Object]).localPosition.y + Random.Range(-step.SetRandomPosition.MaxOffset, step.SetRandomPosition.MaxOffset), 
-                        item.transform.Find(animation.Objects[step.SetRandomPosition.Object]).localPosition.z + Random.Range(-step.SetRandomPosition.MaxOffset, step.SetRandomPosition.MaxOffset));
-            
+                    item
+                        .transform.Find(animation.Objects[step.SetRandomPosition.Object])
+                        .localPosition = new Vector3(
+                        item.transform.Find(
+                            animation.Objects[step.SetRandomPosition.Object]
+                        ).localPosition.x
+                            + Random.Range(
+                                -step.SetRandomPosition.MaxOffset,
+                                step.SetRandomPosition.MaxOffset
+                            ),
+                        item.transform.Find(
+                            animation.Objects[step.SetRandomPosition.Object]
+                        ).localPosition.y
+                            + Random.Range(
+                                -step.SetRandomPosition.MaxOffset,
+                                step.SetRandomPosition.MaxOffset
+                            ),
+                        item.transform.Find(
+                            animation.Objects[step.SetRandomPosition.Object]
+                        ).localPosition.z
+                            + Random.Range(
+                                -step.SetRandomPosition.MaxOffset,
+                                step.SetRandomPosition.MaxOffset
+                            )
+                    );
+
                 if (step.SetMaterialSlot != null)
                 {
                     List<Material?> materials = [];
 
-                    foreach (Material mat in item.transform.Find(animation.Objects[step.SetMaterialSlot.Object]).GetComponent<MeshRenderer>().sharedMaterials)
+                    foreach (
+                        Material mat in item
+                            .transform.Find(animation.Objects[step.SetMaterialSlot.Object])
+                            .GetComponent<MeshRenderer>()
+                            .sharedMaterials
+                    )
                     {
                         materials.Add(mat);
                     }
@@ -292,9 +386,14 @@ public static class AnimationHandler
                         materials.Add(null);
                     }
 
-                    materials[step.SetMaterialSlot.Slot] = MaterialRegistry.GetMaterial(step.SetMaterialSlot.Material);
+                    materials[step.SetMaterialSlot.Slot] = MaterialRegistry.GetMaterial(
+                        step.SetMaterialSlot.Material
+                    );
 
-                    item.transform.Find(animation.Objects[step.SetMaterialSlot.Object]).GetComponent<MeshRenderer>().sharedMaterials = materials.ToArray();
+                    item
+                        .transform.Find(animation.Objects[step.SetMaterialSlot.Object])
+                        .GetComponent<MeshRenderer>()
+                        .sharedMaterials = materials.ToArray();
                 }
 
                 if (step.SetSkinnedMesh != null)
@@ -312,9 +411,14 @@ public static class AnimationHandler
                         continue;
 
                     Dictionary<string, Transform> boneMap = new Dictionary<string, Transform>();
-                    Transform rootBone = item.transform.Find(animation.Objects[step.SetSkinnedMesh.RootBone!]);
-                    SkinnedMeshRenderer sourceRenderer = fbx.GetComponentInChildren<SkinnedMeshRenderer>();
-                    SkinnedMeshRenderer targetRenderer = item.transform.Find(animation.Objects[step.SetSkinnedMesh.Object]).GetComponent<SkinnedMeshRenderer>();
+                    Transform rootBone = item.transform.Find(
+                        animation.Objects[step.SetSkinnedMesh.RootBone!]
+                    );
+                    SkinnedMeshRenderer sourceRenderer =
+                        fbx.GetComponentInChildren<SkinnedMeshRenderer>();
+                    SkinnedMeshRenderer targetRenderer = item
+                        .transform.Find(animation.Objects[step.SetSkinnedMesh.Object])
+                        .GetComponent<SkinnedMeshRenderer>();
 
                     foreach (Transform bone in rootBone.GetComponentsInChildren<Transform>(true))
                     {
@@ -339,8 +443,11 @@ public static class AnimationHandler
                     // 3. Apply the new mesh, materials, and remapped bones
                     targetRenderer.sharedMesh = sourceRenderer.sharedMesh;
                     targetRenderer.bones = newBones;
-                    
-                    if (sourceRenderer.rootBone != null && boneMap.TryGetValue(sourceRenderer.rootBone.name, out Transform newRoot))
+
+                    if (
+                        sourceRenderer.rootBone != null
+                        && boneMap.TryGetValue(sourceRenderer.rootBone.name, out Transform newRoot)
+                    )
                     {
                         targetRenderer.rootBone = newRoot;
                     }
@@ -348,12 +455,14 @@ public static class AnimationHandler
             }
         }
 
-        if (!playingAnimation && item.holderCharacter.IsLocal) {
-            var animData = new AnimationData
-            {
-                ThirdPersonUseAnim = animation.ThirdPersonUseAnim
-            };
-            SteamComms.SendEvent(VisualCueEventType.PLAY_USE_ANIM, JsonConvert.SerializeObject(animData), Photon.Realtime.ReceiverGroup.Others);
+        if (!playingAnimation && item.holderCharacter.IsLocal)
+        {
+            var animData = new AnimationData { ThirdPersonUseAnim = animation.ThirdPersonUseAnim };
+            SteamComms.SendEvent(
+                VisualCueEventType.PLAY_USE_ANIM,
+                JsonConvert.SerializeObject(animData),
+                Photon.Realtime.ReceiverGroup.Others
+            );
         }
 
         if (animation.CodeOverride != null)
@@ -367,7 +476,7 @@ public static class AnimationHandler
 
     public static void PlaySecondaryUsingAnimation(string ItemName, Item item, float progress)
     {
-        Animation? animation = null;     
+        Animation? animation = null;
         foreach (Animation anim in animations)
         {
             if (ItemName.Contains(anim.ItemName))
@@ -380,28 +489,50 @@ public static class AnimationHandler
             return;
         }
 
-        if (animation.SecondaryUseAnimation != null) {
+        if (animation.SecondaryUseAnimation != null)
+        {
             foreach (AnimationStep step in animation.SecondaryUseAnimation)
             {
                 if (progress < step.Time - 0.05f || progress > step.Time + 0.05f)
                     continue;
                 if (step.SetMesh != null)
-                    item.transform.Find(animation.Objects[step.SetMesh.Object]).GetComponent<MeshFilter>().sharedMesh = MeshRegistry.Get(step.SetMesh.Mesh);
+                    item
+                        .transform.Find(animation.Objects[step.SetMesh.Object])
+                        .GetComponent<MeshFilter>()
+                        .sharedMesh = MeshRegistry.Get(step.SetMesh.Mesh);
 
                 if (step.SetObjectActive != null)
-                    item.transform.Find(animation.Objects[step.SetObjectActive.Object]).gameObject.SetActive(step.SetObjectActive.Enabled);
-                
+                    item.transform.Find(animation.Objects[step.SetObjectActive.Object])
+                        .gameObject.SetActive(step.SetObjectActive.Enabled);
+
                 if (step.SetObjectRotation != null)
-                    item.transform.Find(animation.Objects[step.SetObjectRotation.Object]).localRotation = Quaternion.Euler(step.SetObjectRotation.X, step.SetObjectRotation.Y, step.SetObjectRotation.Z);
-            
+                    item
+                        .transform.Find(animation.Objects[step.SetObjectRotation.Object])
+                        .localRotation = Quaternion.Euler(
+                        step.SetObjectRotation.X,
+                        step.SetObjectRotation.Y,
+                        step.SetObjectRotation.Z
+                    );
+
                 if (step.SetObjectPosition != null)
-                    item.transform.Find(animation.Objects[step.SetObjectPosition.Object]).localPosition = new Vector3(step.SetObjectPosition.X, step.SetObjectPosition.Y, step.SetObjectPosition.Z);
-            
+                    item
+                        .transform.Find(animation.Objects[step.SetObjectPosition.Object])
+                        .localPosition = new Vector3(
+                        step.SetObjectPosition.X,
+                        step.SetObjectPosition.Y,
+                        step.SetObjectPosition.Z
+                    );
+
                 if (step.SetMaterialSlot != null)
                 {
                     List<Material?> materials = [];
 
-                    foreach (Material mat in item.transform.Find(animation.Objects[step.SetMaterialSlot.Object]).GetComponent<MeshRenderer>().sharedMaterials)
+                    foreach (
+                        Material mat in item
+                            .transform.Find(animation.Objects[step.SetMaterialSlot.Object])
+                            .GetComponent<MeshRenderer>()
+                            .sharedMaterials
+                    )
                     {
                         materials.Add(mat);
                     }
@@ -411,9 +542,14 @@ public static class AnimationHandler
                         materials.Add(null);
                     }
 
-                    materials[step.SetMaterialSlot.Slot] = MaterialRegistry.GetMaterial(step.SetMaterialSlot.Material);
+                    materials[step.SetMaterialSlot.Slot] = MaterialRegistry.GetMaterial(
+                        step.SetMaterialSlot.Material
+                    );
 
-                    item.transform.Find(animation.Objects[step.SetMaterialSlot.Object]).GetComponent<MeshRenderer>().sharedMaterials = materials.ToArray();
+                    item
+                        .transform.Find(animation.Objects[step.SetMaterialSlot.Object])
+                        .GetComponent<MeshRenderer>()
+                        .sharedMaterials = materials.ToArray();
                 }
 
                 if (step.SetSkinnedMesh != null)
@@ -431,9 +567,14 @@ public static class AnimationHandler
                         continue;
 
                     Dictionary<string, Transform> boneMap = new Dictionary<string, Transform>();
-                    Transform rootBone = item.transform.Find(animation.Objects[step.SetSkinnedMesh.RootBone!]);
-                    SkinnedMeshRenderer sourceRenderer = fbx.GetComponentInChildren<SkinnedMeshRenderer>();
-                    SkinnedMeshRenderer targetRenderer = item.transform.Find(animation.Objects[step.SetSkinnedMesh.Object]).GetComponent<SkinnedMeshRenderer>();
+                    Transform rootBone = item.transform.Find(
+                        animation.Objects[step.SetSkinnedMesh.RootBone!]
+                    );
+                    SkinnedMeshRenderer sourceRenderer =
+                        fbx.GetComponentInChildren<SkinnedMeshRenderer>();
+                    SkinnedMeshRenderer targetRenderer = item
+                        .transform.Find(animation.Objects[step.SetSkinnedMesh.Object])
+                        .GetComponent<SkinnedMeshRenderer>();
 
                     foreach (Transform bone in rootBone.GetComponentsInChildren<Transform>(true))
                     {
@@ -458,8 +599,11 @@ public static class AnimationHandler
                     // 3. Apply the new mesh, materials, and remapped bones
                     targetRenderer.sharedMesh = sourceRenderer.sharedMesh;
                     targetRenderer.bones = newBones;
-                    
-                    if (sourceRenderer.rootBone != null && boneMap.TryGetValue(sourceRenderer.rootBone.name, out Transform newRoot))
+
+                    if (
+                        sourceRenderer.rootBone != null
+                        && boneMap.TryGetValue(sourceRenderer.rootBone.name, out Transform newRoot)
+                    )
                     {
                         targetRenderer.rootBone = newRoot;
                     }
@@ -467,21 +611,22 @@ public static class AnimationHandler
             }
         }
 
-        if (!playingAnimation && item.holderCharacter.IsLocal) {
-            var animData = new AnimationData
-            {
-                ThirdPersonUseAnim = animation.ThirdPersonUseAnim
-            };
-            SteamComms.SendEvent(VisualCueEventType.PLAY_SECONDARY_USE_ANIM, JsonConvert.SerializeObject(animData), Photon.Realtime.ReceiverGroup.Others);
+        if (!playingAnimation && item.holderCharacter.IsLocal)
+        {
+            var animData = new AnimationData { ThirdPersonUseAnim = animation.ThirdPersonUseAnim };
+            SteamComms.SendEvent(
+                VisualCueEventType.PLAY_SECONDARY_USE_ANIM,
+                JsonConvert.SerializeObject(animData),
+                Photon.Realtime.ReceiverGroup.Others
+            );
         }
 
         playingAnimation = true;
     }
 
-
     public static void CancelAnimation(string ItemName, Item item)
     {
-        Animation? animation = null;     
+        Animation? animation = null;
         foreach (Animation anim in animations)
         {
             if (ItemName.Contains(anim.ItemName))
@@ -494,23 +639,32 @@ public static class AnimationHandler
             return;
         }
 
-        if (animation.CancelUseAnimation != null) {
+        if (animation.CancelUseAnimation != null)
+        {
             foreach (AnimationStep step in animation.CancelUseAnimation)
             {
-                if (step.SetOriginalMesh != null) {
+                if (step.SetOriginalMesh != null)
+                {
                     string name = animation.ItemName;
                     if (step.SetOriginalMesh.Tag != null)
                         name = step.SetOriginalMesh.Tag;
 
-                    item.transform.Find(animation.Objects[step.SetOriginalMesh.Object]).GetComponent<MeshFilter>().sharedMesh = MeshRegistry.GetOriginal(name);
+                    item
+                        .transform.Find(animation.Objects[step.SetOriginalMesh.Object])
+                        .GetComponent<MeshFilter>()
+                        .sharedMesh = MeshRegistry.GetOriginal(name);
                 }
 
-                if (step.SetOriginalSkinnedMesh != null) {
+                if (step.SetOriginalSkinnedMesh != null)
+                {
                     string name = animation.ItemName;
                     if (step.SetOriginalSkinnedMesh.Tag != null)
                         name = step.SetOriginalSkinnedMesh.Tag;
 
-                    item.transform.Find(animation.Objects[step.SetOriginalSkinnedMesh.Object]).GetComponent<SkinnedMeshRenderer>().sharedMesh = MeshRegistry.GetOriginal(name);
+                    item
+                        .transform.Find(animation.Objects[step.SetOriginalSkinnedMesh.Object])
+                        .GetComponent<SkinnedMeshRenderer>()
+                        .sharedMesh = MeshRegistry.GetOriginal(name);
                 }
 
                 if (step.SetSkinnedMesh != null)
@@ -528,9 +682,14 @@ public static class AnimationHandler
                         continue;
 
                     Dictionary<string, Transform> boneMap = new Dictionary<string, Transform>();
-                    Transform rootBone = item.transform.Find(animation.Objects[step.SetSkinnedMesh.RootBone!]);
-                    SkinnedMeshRenderer sourceRenderer = fbx.GetComponentInChildren<SkinnedMeshRenderer>();
-                    SkinnedMeshRenderer targetRenderer = item.transform.Find(animation.Objects[step.SetSkinnedMesh.Object]).GetComponent<SkinnedMeshRenderer>();
+                    Transform rootBone = item.transform.Find(
+                        animation.Objects[step.SetSkinnedMesh.RootBone!]
+                    );
+                    SkinnedMeshRenderer sourceRenderer =
+                        fbx.GetComponentInChildren<SkinnedMeshRenderer>();
+                    SkinnedMeshRenderer targetRenderer = item
+                        .transform.Find(animation.Objects[step.SetSkinnedMesh.Object])
+                        .GetComponent<SkinnedMeshRenderer>();
 
                     foreach (Transform bone in rootBone.GetComponentsInChildren<Transform>(true))
                     {
@@ -555,27 +714,48 @@ public static class AnimationHandler
                     // 3. Apply the new mesh, materials, and remapped bones
                     targetRenderer.sharedMesh = sourceRenderer.sharedMesh;
                     targetRenderer.bones = newBones;
-                    
-                    if (sourceRenderer.rootBone != null && boneMap.TryGetValue(sourceRenderer.rootBone.name, out Transform newRoot))
+
+                    if (
+                        sourceRenderer.rootBone != null
+                        && boneMap.TryGetValue(sourceRenderer.rootBone.name, out Transform newRoot)
+                    )
                     {
                         targetRenderer.rootBone = newRoot;
                     }
                 }
-                
+
                 if (step.SetObjectActive != null)
-                    item.transform.Find(animation.Objects[step.SetObjectActive.Object]).gameObject.SetActive(step.SetObjectActive.Enabled);
-                
+                    item.transform.Find(animation.Objects[step.SetObjectActive.Object])
+                        .gameObject.SetActive(step.SetObjectActive.Enabled);
+
                 if (step.SetObjectRotation != null)
-                    item.transform.Find(animation.Objects[step.SetObjectRotation.Object]).localRotation = Quaternion.Euler(step.SetObjectRotation.X, step.SetObjectRotation.Y, step.SetObjectRotation.Z);
-            
+                    item
+                        .transform.Find(animation.Objects[step.SetObjectRotation.Object])
+                        .localRotation = Quaternion.Euler(
+                        step.SetObjectRotation.X,
+                        step.SetObjectRotation.Y,
+                        step.SetObjectRotation.Z
+                    );
+
                 if (step.SetObjectPosition != null)
-                    item.transform.Find(animation.Objects[step.SetObjectPosition.Object]).localPosition = new Vector3(step.SetObjectPosition.X, step.SetObjectPosition.Y, step.SetObjectPosition.Z);
-            
+                    item
+                        .transform.Find(animation.Objects[step.SetObjectPosition.Object])
+                        .localPosition = new Vector3(
+                        step.SetObjectPosition.X,
+                        step.SetObjectPosition.Y,
+                        step.SetObjectPosition.Z
+                    );
+
                 if (step.SetMaterialSlot != null)
                 {
                     List<Material?> materials = [];
 
-                    foreach (Material mat in item.transform.Find(animation.Objects[step.SetMaterialSlot.Object]).GetComponent<MeshRenderer>().sharedMaterials)
+                    foreach (
+                        Material mat in item
+                            .transform.Find(animation.Objects[step.SetMaterialSlot.Object])
+                            .GetComponent<MeshRenderer>()
+                            .sharedMaterials
+                    )
                     {
                         materials.Add(mat);
                     }
@@ -585,13 +765,21 @@ public static class AnimationHandler
                         materials.Add(null);
                     }
 
-                    materials[step.SetMaterialSlot.Slot] = MaterialRegistry.GetMaterial(step.SetMaterialSlot.Material);
+                    materials[step.SetMaterialSlot.Slot] = MaterialRegistry.GetMaterial(
+                        step.SetMaterialSlot.Material
+                    );
 
-                    item.transform.Find(animation.Objects[step.SetMaterialSlot.Object]).GetComponent<MeshRenderer>().sharedMaterials = materials.ToArray();
+                    item
+                        .transform.Find(animation.Objects[step.SetMaterialSlot.Object])
+                        .GetComponent<MeshRenderer>()
+                        .sharedMaterials = materials.ToArray();
                 }
 
                 if (step.ClearMaterials != null)
-                    item.transform.Find(animation.Objects[step.ClearMaterials.Object]).GetComponent<MeshRenderer>().sharedMaterials = [];
+                    item
+                        .transform.Find(animation.Objects[step.ClearMaterials.Object])
+                        .GetComponent<MeshRenderer>()
+                        .sharedMaterials = [];
             }
         }
 
@@ -602,14 +790,17 @@ public static class AnimationHandler
         }
 
         if (item.holderCharacter.IsLocal)
-            SteamComms.SendEvent(VisualCueEventType.CANCEL_USE_ANIM, "{}", Photon.Realtime.ReceiverGroup.Others);
+            SteamComms.SendEvent(
+                VisualCueEventType.CANCEL_USE_ANIM,
+                "{}",
+                Photon.Realtime.ReceiverGroup.Others
+            );
         playingAnimation = false;
     }
 
-
     public static void CancelSecondaryAnimation(string ItemName, Item item)
     {
-        Animation? animation = null;     
+        Animation? animation = null;
         foreach (Animation anim in animations)
         {
             if (ItemName.Contains(anim.ItemName))
@@ -622,39 +813,66 @@ public static class AnimationHandler
             return;
         }
 
-        if (animation.CancelSecondaryUseAnimation != null) {
+        if (animation.CancelSecondaryUseAnimation != null)
+        {
             foreach (AnimationStep step in animation.CancelSecondaryUseAnimation)
             {
-                if (step.SetOriginalMesh != null) {
+                if (step.SetOriginalMesh != null)
+                {
                     string name = animation.ItemName;
                     if (step.SetOriginalMesh.Tag != null)
                         name = step.SetOriginalMesh.Tag;
 
-                    item.transform.Find(animation.Objects[step.SetOriginalMesh.Object]).GetComponent<MeshFilter>().sharedMesh = MeshRegistry.GetOriginal(name);
+                    item
+                        .transform.Find(animation.Objects[step.SetOriginalMesh.Object])
+                        .GetComponent<MeshFilter>()
+                        .sharedMesh = MeshRegistry.GetOriginal(name);
                 }
 
-                if (step.SetOriginalSkinnedMesh != null) {
+                if (step.SetOriginalSkinnedMesh != null)
+                {
                     string name = animation.ItemName;
                     if (step.SetOriginalSkinnedMesh.Tag != null)
                         name = step.SetOriginalSkinnedMesh.Tag;
 
-                    item.transform.Find(animation.Objects[step.SetOriginalSkinnedMesh.Object]).GetComponent<SkinnedMeshRenderer>().sharedMesh = MeshRegistry.GetOriginal(name);
+                    item
+                        .transform.Find(animation.Objects[step.SetOriginalSkinnedMesh.Object])
+                        .GetComponent<SkinnedMeshRenderer>()
+                        .sharedMesh = MeshRegistry.GetOriginal(name);
                 }
-                
+
                 if (step.SetObjectActive != null)
-                    item.transform.Find(animation.Objects[step.SetObjectActive.Object]).gameObject.SetActive(step.SetObjectActive.Enabled);
-                
+                    item.transform.Find(animation.Objects[step.SetObjectActive.Object])
+                        .gameObject.SetActive(step.SetObjectActive.Enabled);
+
                 if (step.SetObjectRotation != null)
-                    item.transform.Find(animation.Objects[step.SetObjectRotation.Object]).localRotation = Quaternion.Euler(step.SetObjectRotation.X, step.SetObjectRotation.Y, step.SetObjectRotation.Z);
-            
+                    item
+                        .transform.Find(animation.Objects[step.SetObjectRotation.Object])
+                        .localRotation = Quaternion.Euler(
+                        step.SetObjectRotation.X,
+                        step.SetObjectRotation.Y,
+                        step.SetObjectRotation.Z
+                    );
+
                 if (step.SetObjectPosition != null)
-                    item.transform.Find(animation.Objects[step.SetObjectPosition.Object]).localPosition = new Vector3(step.SetObjectPosition.X, step.SetObjectPosition.Y, step.SetObjectPosition.Z);
-            
+                    item
+                        .transform.Find(animation.Objects[step.SetObjectPosition.Object])
+                        .localPosition = new Vector3(
+                        step.SetObjectPosition.X,
+                        step.SetObjectPosition.Y,
+                        step.SetObjectPosition.Z
+                    );
+
                 if (step.SetMaterialSlot != null)
                 {
                     List<Material?> materials = [];
 
-                    foreach (Material mat in item.transform.Find(animation.Objects[step.SetMaterialSlot.Object]).GetComponent<MeshRenderer>().sharedMaterials)
+                    foreach (
+                        Material mat in item
+                            .transform.Find(animation.Objects[step.SetMaterialSlot.Object])
+                            .GetComponent<MeshRenderer>()
+                            .sharedMaterials
+                    )
                     {
                         materials.Add(mat);
                     }
@@ -664,13 +882,21 @@ public static class AnimationHandler
                         materials.Add(null);
                     }
 
-                    materials[step.SetMaterialSlot.Slot] = MaterialRegistry.GetMaterial(step.SetMaterialSlot.Material);
+                    materials[step.SetMaterialSlot.Slot] = MaterialRegistry.GetMaterial(
+                        step.SetMaterialSlot.Material
+                    );
 
-                    item.transform.Find(animation.Objects[step.SetMaterialSlot.Object]).GetComponent<MeshRenderer>().sharedMaterials = materials.ToArray();
+                    item
+                        .transform.Find(animation.Objects[step.SetMaterialSlot.Object])
+                        .GetComponent<MeshRenderer>()
+                        .sharedMaterials = materials.ToArray();
                 }
 
                 if (step.ClearMaterials != null)
-                    item.transform.Find(animation.Objects[step.ClearMaterials.Object]).GetComponent<MeshRenderer>().sharedMaterials = [];
+                    item
+                        .transform.Find(animation.Objects[step.ClearMaterials.Object])
+                        .GetComponent<MeshRenderer>()
+                        .sharedMaterials = [];
 
                 if (step.SetSkinnedMesh != null)
                 {
@@ -687,9 +913,14 @@ public static class AnimationHandler
                         continue;
 
                     Dictionary<string, Transform> boneMap = new Dictionary<string, Transform>();
-                    Transform rootBone = item.transform.Find(animation.Objects[step.SetSkinnedMesh.RootBone!]);
-                    SkinnedMeshRenderer sourceRenderer = fbx.GetComponentInChildren<SkinnedMeshRenderer>();
-                    SkinnedMeshRenderer targetRenderer = item.transform.Find(animation.Objects[step.SetSkinnedMesh.Object]).GetComponent<SkinnedMeshRenderer>();
+                    Transform rootBone = item.transform.Find(
+                        animation.Objects[step.SetSkinnedMesh.RootBone!]
+                    );
+                    SkinnedMeshRenderer sourceRenderer =
+                        fbx.GetComponentInChildren<SkinnedMeshRenderer>();
+                    SkinnedMeshRenderer targetRenderer = item
+                        .transform.Find(animation.Objects[step.SetSkinnedMesh.Object])
+                        .GetComponent<SkinnedMeshRenderer>();
 
                     foreach (Transform bone in rootBone.GetComponentsInChildren<Transform>(true))
                     {
@@ -714,8 +945,11 @@ public static class AnimationHandler
                     // 3. Apply the new mesh, materials, and remapped bones
                     targetRenderer.sharedMesh = sourceRenderer.sharedMesh;
                     targetRenderer.bones = newBones;
-                    
-                    if (sourceRenderer.rootBone != null && boneMap.TryGetValue(sourceRenderer.rootBone.name, out Transform newRoot))
+
+                    if (
+                        sourceRenderer.rootBone != null
+                        && boneMap.TryGetValue(sourceRenderer.rootBone.name, out Transform newRoot)
+                    )
                     {
                         targetRenderer.rootBone = newRoot;
                     }
@@ -724,13 +958,17 @@ public static class AnimationHandler
         }
 
         if (item.holderCharacter.IsLocal)
-            SteamComms.SendEvent(VisualCueEventType.CANCEL_SECONDARY_USE_ANIM, "{}", Photon.Realtime.ReceiverGroup.Others);
+            SteamComms.SendEvent(
+                VisualCueEventType.CANCEL_SECONDARY_USE_ANIM,
+                "{}",
+                Photon.Realtime.ReceiverGroup.Others
+            );
         playingAnimation = false;
     }
 
     public static void ItemDataUpdated(string ItemName, ItemInstanceData instanceData, Item item)
     {
-        Animation? animation = null;     
+        Animation? animation = null;
         foreach (Animation anim in animations)
         {
             if (ItemName.Contains(anim.ItemName))
@@ -749,7 +987,6 @@ public static class AnimationHandler
                 codeOverrides[animation.CodeOverride].ItemDataUpdated(ItemName, instanceData, item);
         }
     }
-
 
     public static void Unload()
     {
