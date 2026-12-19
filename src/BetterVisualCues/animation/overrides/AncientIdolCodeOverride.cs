@@ -41,16 +41,14 @@ public class AncientIdolPulseComponent : MonoBehaviour
             return;
         Light redLight = transform.Find("RedLight").GetComponent<Light>();
         Light blueLight = transform.Find("BlueLight").GetComponent<Light>();
-        AncientIdolPulseComponent pulseComponent =
-            transform.GetComponent<AncientIdolPulseComponent>();
         if (redLight.intensity >= 1.5f)
-            pulseComponent.movingForward = false;
+            movingForward = false;
         else if (redLight.intensity <= 0)
-            pulseComponent.movingForward = true;
+            movingForward = true;
 
-        if (pulseComponent.movingForward)
+        if (movingForward)
             redLight.intensity += pulseSpeed * Time.deltaTime;
-        if (!pulseComponent.movingForward)
+        if (!movingForward)
             redLight.intensity -= pulseSpeed * Time.deltaTime;
 
         blueLight.intensity = redLight.intensity * 5;

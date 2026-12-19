@@ -13,6 +13,10 @@
     ],
     "UseAnimation": [
         {
+            "Time": 0.15,
+            "SetObjectRotation": { "Object": "MainMesh", "X": 210, "Y": 0, "Z": 0}
+        },
+        {
             "Time": 0.25,
             "SetMesh": { "Object": "MainMesh", "Mesh": "Shroomberry_Eat_2"}
         },
@@ -31,6 +35,9 @@
         },
         {
             "SetObjectActive": { "Object": "Leaves", "Enabled": true}
+        },
+        {
+            "SetObjectRotation": { "Object": "MainMesh", "X": 270, "Y": 0, "Z": 0}
         }
     ],
     "SecondaryUseAnimation": [

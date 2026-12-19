@@ -5,15 +5,33 @@
     },
     "OriginalMesh": "MainMesh",
     "ThirdPersonUseAnim": "A_Scout_Use_Item",
+    "LoadMaterials": [
+        {
+            "LoadMaterial": {"Item": "Cure-All", "Material": "Glass-purple liquid"}
+        }
+    ],
+    "Created": [
+        {
+            "SetOriginalMesh": {"Object": "MainMesh"}
+        }
+    ],
     "UseAnimation": [
         {
             "Time": 0,
-            "SetObjectRotation": { "Object": "MainMesh", "X": 310, "Y": 0, "Z": 90}
+            "SetObjectRotation": { "Object": "MainMesh", "X": 310, "Y": 180, "Z": 0}
         },
         {
             "Time": 0,
-            "SetObjectPosition": { "Object": "MainMesh", "X": -0.0418, "Y": 3.3631, "Z": 0.0617}
-        }
+            "SetObjectPosition": { "Object": "MainMesh", "X": 0, "Y": 2, "Z": 3}
+        },
+        {
+            "Time": 0,
+            "SetMesh": { "Object": "MainMesh", "Mesh": "Energy_Drink_Drink_2"}
+        },
+        {
+            "Time": 0,
+            "SetMaterialSlot": { "Object": "MainMesh", "Slot": 1, "Material": "Glass-purple liquid"}
+        },
     ],
     "CancelUseAnimation": [
         {
@@ -21,17 +39,28 @@
         },
         {
             "SetObjectPosition": { "Object": "MainMesh", "X": -0.0418, "Y": 1.3631, "Z": 0.0617}
+        },
+        {
+            "SetOriginalMesh": {"Object": "MainMesh"}
         }
     ],
     "SecondaryUseAnimation": [
         {
             "Time": 0,
-            "SetObjectRotation": { "Object": "MainMesh", "X": 45, "Y": 0, "Z": 90}
+            "SetObjectRotation": { "Object": "MainMesh", "X": 0, "Y": 0, "Z": 180}
         },
         {
             "Time": 0,
-            "SetObjectPosition": { "Object": "MainMesh", "X": -0.0418, "Y": -1.3631, "Z": 0.0617}
-        }
+            "SetObjectPosition": { "Object": "MainMesh", "X": 0, "Y": -1, "Z": 1}
+        },
+        {
+            "Time": 0,
+            "SetMesh": { "Object": "MainMesh", "Mesh": "Energy_Drink_Drink_2"}
+        },
+        {
+            "Time": 0,
+            "SetMaterialSlot": { "Object": "MainMesh", "Slot": 1, "Material": "Glass-purple liquid"}
+        },
     ],
     "CancelSecondaryUseAnimation": [
         {
@@ -39,6 +68,9 @@
         },
         {
             "SetObjectPosition": { "Object": "MainMesh", "X": -0.0418, "Y": 1.3631, "Z": 0.0617}
+        },
+        {
+            "SetOriginalMesh": {"Object": "MainMesh"}
         }
     ]
 }

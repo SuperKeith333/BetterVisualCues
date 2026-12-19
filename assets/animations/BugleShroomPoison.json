@@ -12,6 +12,14 @@
     ],
     "UseAnimation": [
         {
+            "Time": 0.15,
+            "SetObjectPosition": {"Object": "MainMesh", "X": 0, "Y": 0, "Z": 0.2}
+        },
+        {
+            "Time": 0.15,
+            "SetObjectRotation": {"Object": "MainMesh", "X": 320, "Y": 180, "Z": 0}
+        },
+        {
             "Time": 0.25,
             "SetMesh": { "Object": "MainMesh", "Mesh": "Bugle_Shroom_Poison_Eat_2"}
         },
@@ -27,6 +35,12 @@
     "CancelUseAnimation": [
         {
             "SetOriginalMesh": {"Object": "MainMesh"}
+        },
+        {
+            "SetObjectPosition": {"Object": "MainMesh", "X": 0, "Y": 0, "Z": 0}
+        },
+        {
+            "SetObjectRotation": {"Object": "MainMesh", "X": 270, "Y": 180, "Z": 0}
         }
     ],
     "SecondaryUseAnimation": [

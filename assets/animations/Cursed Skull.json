@@ -1,0 +1,6 @@
+{
+    "ItemName": "Cursed Skull",
+    "Objects": {},
+    "ThirdPersonUseAnim": "A_Scout_Use_Item",
+    "CodeOverride": "Cursed-Skull"
+}

@@ -54,6 +54,7 @@ public partial class Plugin : BaseUnityPlugin
         AnimationHandler.registerCodeOverride("Anti-Rope-Spool", new AntiRopeSpoolCodeOverride());
         AnimationHandler.registerCodeOverride("Balloon", new BalloonCodeOverride());
         AnimationHandler.registerCodeOverride("Balloon-Bunch", new BalloonBunchCodeOverride());
+        AnimationHandler.registerCodeOverride("Cursed-Skull", new CursedSkullCodeOverride());
 
         _harmony.PatchAll(Assembly.GetExecutingAssembly());
         Log.LogInfo($"Plugin {Name} is loaded!");

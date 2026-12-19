@@ -8,6 +8,7 @@ public class VisualCuesConfig
 {
     public readonly ConfigEntry<KeyCode>? reloadKey;
     public readonly ConfigEntry<bool>? enableAncientIdlePulse;
+    public readonly ConfigEntry<bool>? enableCursedSkullPulse;
 
     public VisualCuesConfig(ConfigFile cfg)
     {
@@ -25,6 +26,13 @@ public class VisualCuesConfig
             "Enable Ancient Idol Pulse",
             true,
             "Toggles the Pulsing Animation for the Ancient Idol's gems"
+        );
+
+        enableCursedSkullPulse = cfg.Bind(
+            "General",
+            "Enable Cursed Skull Pulse",
+            true,
+            "Toggles the Pulsing Animation for the Cursed Skull"
         );
 
         ClearOrphanedEntires(cfg);
