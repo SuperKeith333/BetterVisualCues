@@ -21,6 +21,10 @@
     ],
     "UseAnimation": [
         {
+            "Time": 0.25,
+            "SetObjectRotation": {"Object": "MainMesh", "X": 0, "Y": 0, "Z": 180}
+        },
+        {
             "Time": 0.50,
             "SetMesh": { "Object": "MainMesh", "Mesh": "Berrynana_Eat_2"}
         },
@@ -51,6 +55,9 @@
         },
         {
             "SetObjectPosition": {"Object": "MainMesh", "X": -0.046, "Y": -0.049, "Z": -0.022}
+        },
+        {
+            "SetObjectRotation": {"Object": "MainMesh", "X": 310.495, "Y": 270, "Z": 161.88}
         },
         {
             "SetOriginalMesh": {"Object": "MainMesh"}
