@@ -13,6 +13,14 @@
     ],
     "UseAnimation": [
         {
+            "Time": 0.25,
+            "SetObjectPosition": { "Object": "MainMesh", "X": 0, "Y": 0, "Z": -0.2}
+        },
+        {
+            "Time": 0.25,
+            "SetObjectRotation": { "Object": "MainMesh", "X": 210, "Y": 0, "Z": 0}
+        },
+        {
             "Time": 0.50,
             "SetMesh": { "Object": "MainMesh", "Mesh": "ClusterBerry_Eat_2"}
         },
@@ -27,6 +35,12 @@
         },
         {
             "SetObjectActive": {"Object": "Leaves", "Enabled": true}
+        },
+        {
+            "SetObjectPosition": { "Object": "MainMesh", "X": 0, "Y": 0, "Z": 0}
+        },
+        {
+            "SetObjectRotation": { "Object": "MainMesh", "X": 270, "Y": 0, "Z": 0}
         }
     ],
     "SecondaryUseAnimation": [
