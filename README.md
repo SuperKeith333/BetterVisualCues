@@ -1,49 +1,64 @@
 # BetterVisualCues
 
-BetterVisualCues is a visual enhancement mod for PEAK animations for tem usage through model switching.
-I AM NOT AN ANIMATOR, this is the best I could do without adding new fully fleshed out animations
+A mod for adding animations to items
 
-**Networked Animations require all clients to have the same/similar assets folder**
+***First Aid Kit***
+
+![First Aid Kit](https://raw.githubusercontent.com/SuperKeith333/BetterVisualCueShowCase/main/First%20Aid%20Kit.gif)
+
+***Lollipop***
+
+![Lolipop](https://raw.githubusercontent.com/SuperKeith333/BetterVisualCueShowCase/main/lollipop.gif)
+
+***Anti-Zooka***
+
+![Anti-Zooka](https://raw.githubusercontent.com/SuperKeith333/BetterVisualCueShowCase/main/3527290_4.jpg)
+
+> I AM NOT AN ANIMATOR, this is the best I could do without adding new fully fleshed out animations
 
 ### Supported Items
 
 The following items currently have visual support:
 
-- Airline Food
-- Anti-Zooka
-- All Berrynana variants
-- Mushrooms
-- Cooked Bird
-- Clusterberries
-- Cure All
-- Eggs (Yolk)
-- Frog Legs
-- Granola Bar
-- Lollipop
-- Prickleberries
-- Shroomberries
-- Aloevera
-- Antidote
-- BalloonBunch
-- All Crispberries
-- Energy Drink
-- Half Coconut
-- Honeycomb
-- Both hotdog variants
-- All Kingberries
-- Marshmallow
-- Medicinal Root
-- Medkit
-- Napberry
-- Pandora's lunchbox
-- Rope Cannons
-- Scorchberry
-- Sports drink
-- Trail Mix
-- Winterberries
-- ChainLauncher
-- Mandrake
-- Bandages
+| Item | Animation |
+| --- | ---|
+| Airline Food | Eat Animations |
+| Aloevera | Use Animations |
+| Ancient Idol | Idle Pulse (can be disabled in config) |
+| Rope Cannons | Use Animations |
+| Rope Spools | State Changes (changes based on how much is left) |
+| Anti-Zooka | New Model & Indicator for Uses Left |
+| Antidote | Drink Animations |
+| Backpack & Fannypack | Use Animations |
+| Balloon & Balloon Bunch | Use Animations |
+| Bandages | Use Animations |
+| Lolipop | Eat Animations |
+| All Clusterberries | Eat Animations |
+| All Berrynanas | Eat Animations |
+| All Shroomberries | Eat Animations |
+| All Mushrooms (besides Weird Shroom) | Eat Animations |
+| Coconut Half | Eat Animations |
+| Bird | Eat Animations |
+| Cure All | Drink Animations & State Changes |
+| Cursed Skull | Idle Pulse (can be disabled in config) |
+| Eggs (Yolk) | Eat Animations |
+| Energy Drink | Drink Animations |
+| First Aid Kit | Use Animations |
+| Frog Legs | Eat Animations |
+| All Prickleberries | Eat Animations |
+| Granola Bar | Eat Animations |
+| All Crispberries | Eat Animations |
+| All Kingberries | Eat Animations |
+| Honeycomb | Eat Animations |
+| All Hot Dogs | Eat Animations |
+| Mandrake & Medicinal Root | Eat Animations |
+| Marshmallow | Eat Animations |
+| Napberry | Eat Animations |
+| All Winterberries | Eat Animations |
+| Pandora's Lunchbox | Use Animations |
+| Scorchberry | Eat Animations |
+| Sports Drink | Drink Animations |
+| Trail Mix | Eat Animations |
 
 <details>
 <summary>Custom Animations</summary>
@@ -117,4 +132,4 @@ Replacing the name to match your override
 
 Found a bug or have an idea for a new visual effect?
 
-Feel free to open an issue on the GitHub repository or dm me at @superkeithvr!
+Feel free to open an issue on the GitHub repository or dm me at @superkeithvr

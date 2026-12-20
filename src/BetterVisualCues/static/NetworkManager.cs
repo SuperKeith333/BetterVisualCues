@@ -1,4 +1,5 @@
 using System.Linq;
+using BetterVisualCues;
 using Newtonsoft.Json;
 using Photon.Pun;
 
@@ -85,6 +86,10 @@ public class NetworkManager
                         break;
                     }
                 }
+
+                if (reference.view == null)
+                    reference = BackpackReference.GetFromEquippedBackpack(player);
+
                 if (reference.view == null)
                     break;
 
@@ -132,6 +137,10 @@ public class NetworkManager
                         break;
                     }
                 }
+
+                if (reference.view == null)
+                    reference = BackpackReference.GetFromEquippedBackpack(player);
+
                 if (reference.view == null)
                     break;
 

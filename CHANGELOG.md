@@ -1,5 +1,19 @@
 # Changelog
 
+## [1.1.0]
+- Added Idle Animation for Ancient Idol
+- Added Backpack & Fanny Pack animations
+- Added Rope Spool states
+- Tweaked Rope Cannon and Chain Launcher's Use Animations
+- Added Regular Balloon Animation and Changed Balloon Bunch Animation
+- Tweaked Berrynana's Eat Animations
+- Tweaked Clusterberries Eat Animations
+- Tweaked Bugle Shroom's Eat Animations
+- Fixed Holes in Bugle Shroom's Models
+- Updated Energy Drink Animation
+- Added Cursed Skull Idle Animation
+- Fixed Hole In Granola Bar Animation
+
 ## [1.0.3]
 - Fixed part of Antidote model being see-through
 - Fixed Rope Cannon not using the correct animation

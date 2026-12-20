@@ -27,11 +27,11 @@ public class AntiRopeSpoolCodeOverride : BaseCodeOverride
 
     public override void ItemDataUpdated(string ItemName, ItemInstanceData instanceData, Item item)
     {
-        if (instanceData.HasData(DataEntryKey.ItemUses))
+        if (item.HasData(DataEntryKey.ItemUses))
         {
             SetUsageMesh(
                 item,
-                ((FloatItemData)instanceData.data[DataEntryKey.UseRemainingPercentage]).Value
+                item.GetData<FloatItemData>(DataEntryKey.UseRemainingPercentage).Value
             );
         }
     }
